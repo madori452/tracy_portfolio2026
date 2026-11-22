@@ -1,0 +1,192 @@
+/* Design tokens taken from the Figma variables (primary/main01…04, Text/*, bg/*). */
+:root {
+  --c-primary: #831ed2;          /* primary/main01 */
+  --c-primary-soft: #c084fc;     /* primary/main02 */
+  --c-primary-deep: #430077;     /* primary/main03 */
+  --c-sky: #94d8ff;              /* primary/main04 */
+
+  --c-accent: var(--c-primary);  /* section titles, links */
+  --c-text: #061e2f;             /* Text/blcak01 */
+  --c-text-muted: #555555;       /* Text/gray01 */
+  --c-nav-link: #7d7d7d;
+  --c-bg: #f2f2f2;               /* bg/light */
+  --c-surface: #ffffff;
+  --c-border: #d9cfe8;
+  --c-divider: #dee3e5;
+  --c-tag-border: #9d9d9d;
+  --c-hero-bg: #f2f2f2;
+  --c-nav-bg: #ffffff;
+  --c-footer: var(--c-primary-deep);
+  --nav-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  --grad-cta: linear-gradient(180deg, #831ed2 37.931%, #bb74f2 143.97%);
+  --hero-title: #061e2f;
+  --hero-number: #831ed2;
+  --hero-title-shadow: 6px 2px 4px rgba(78, 78, 78, 0.17);
+
+  --font-en: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif;
+  --font-zh: 'Noto Sans TC', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --container: 1132px;
+  --gutter: 154px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --c-accent: var(--c-primary-soft);
+  --c-text: #ffffff;              /* Text/white01 */
+  --c-text-muted: #c9c5d6;
+  --c-nav-link: #ffffff;
+  --c-bg: #1a192b;                /* bg/dark */
+  --c-surface: #2c2b3b;           /* bg/dark02 */
+  --c-border: rgba(255, 255, 255, 0.1);
+  --c-divider: rgba(255, 255, 255, 0.45);
+  --c-tag-border: #c4bfcf;
+  --c-hero-bg: rgba(10, 14, 39, 0.95);
+  --c-nav-bg: #1a192b;
+  --nav-shadow: 0 19px 10px rgba(0, 0, 0, 0.33);
+  --grad-cta: linear-gradient(180deg, #8ec2ff 0%, #6749ff 100%);
+  --hero-title: #c084fc;
+  --hero-number: #c985ff;
+  --hero-title-shadow: 6px 6px 4px rgba(0, 0, 0, 0.24);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-zh);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* English version: Latin typeface first */
+:root[lang='en'] body {
+  font-family: var(--font-en);
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section-title {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.25;
+  color: var(--c-accent);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 59px;
+  min-width: 214px;
+  padding: 10px 24px;
+  border: 4px solid var(--c-accent);
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--c-accent);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 76px;
+  padding: 0 14px;
+  border: 1px solid var(--c-tag-border);
+  border-radius: 78px;
+  font-size: 14px;
+  line-height: 28px;
+  color: var(--c-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-primary-soft);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --gutter: 64px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 20px;
+  }
+  .section-title {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/hero-light/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tracy — 前端工程師作品集" />
+    <title>Tracy | FrontEnd Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved / preferred theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+      // Language: ?lang=en|zh in the URL > saved choice > browser language.
+      try {
+        var m = location.href.match(/[?&]lang=(en|zh)\b/);
+        var l = m ? m[1] : localStorage.getItem('locale');
+        if (!l) l = /^zh/i.test(navigator.language) ? 'zh' : 'en';
+        if (m) localStorage.setItem('locale', l);
+        document.documentElement.lang = l === 'en' ? 'en' : 'zh-Hant';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

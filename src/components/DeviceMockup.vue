@@ -1,0 +1,134 @@
+<script setup>
+import { computed } from 'vue'
+import { screens } from '../data/projects'
+
+/**
+ * iPhone / iMac mockup with a screenshot, built from the Figma device frames.
+ * Width is controlled by the parent (CSS width on the root); height follows the
+ * device aspect ratio so it scales responsively.
+ */
+const props = defineProps({
+  kind: { type: String, required: true }, // 'phone' | 'imac'
+  screen: { type: String, required: true }, // key in `screens`
+  imac: { type: String, default: 'framed' }, // 'framed' | 'cover'
+  alt: { type: String, default: '' },
+})
+
+const s = computed(() => screens[props.screen])
+
+// Figma frame proportions
+const aspect = computed(() => {
+  if (props.kind === 'phone') return '237.738 / 493'
+  return props.imac === 'cover' ? '453.695 / 368' : '552 / 477'
+})
+
+const screenStyle = computed(() => ({
+  ...(s.value.box || {}),
+  borderRadius: s.value.radius,
+  background: s.value.background,
+  boxShadow: s.value.shadow,
+}))
+</script>
+
+<template>
+  <div class="device" :class="[kind, `imac-${imac}`]" :style="{ aspectRatio: aspect }">
+    <!-- iPhone -->
+    <template v-if="kind === 'phone'">
+      <div class="phone-screen">
+        <img :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
+      </div>
+      <div class="phone-shell">
+        <div class="phone-bleed">
+          <img src="/assets/works/iphone.png" alt="" loading="lazy" />
+        </div>
+      </div>
+    </template>
+
+    <!-- iMac -->
+    <template v-else>
+      <div class="screen" :class="{ front: s.front }" :style="screenStyle">
+        <img :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
+      </div>
+      <div class="imac-frame">
+        <img src="/assets/works/imac.png" alt="" loading="lazy" />
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.device {
+  position: relative;
+  width: 100%;
+}
+
+img {
+  position: absolute;
+}
+
+/* ── iPhone (237.738 × 493) ───────────────────────────── */
+.phone-screen {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.phone-shell {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.72%; /* 4.09 / 237.738 */
+  width: 95.82%; /* 227.808 / 237.738 */
+}
+
+.phone-bleed {
+  position: absolute;
+  inset: -3.85% -8.71% -4.04% -8.38%;
+}
+
+.phone-bleed img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── iMac ─────────────────────────────────────────────── */
+.screen {
+  position: absolute;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.screen.front {
+  z-index: 2;
+}
+
+.imac-frame {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.imac-framed .imac-frame {
+  inset: 4.82% 4.72% 4.61% 4.71%;
+}
+
+.imac-framed .imac-frame img {
+  top: 0.04%;
+  left: -1.43%;
+  width: 102.77%;
+  height: 100%;
+}
+
+.imac-cover .imac-frame {
+  inset: 0;
+}
+
+.imac-cover .imac-frame img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
