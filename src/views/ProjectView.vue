@@ -23,6 +23,9 @@ const cover = computed(() =>
     : `/assets/projects/cover-${page.value.cover}.png`,
 )
 
+// Front-end projects are internal / client systems, so their screens are mockups
+const isMockup = computed(() => project.value?.category === 'frontend')
+
 const backLink = computed(() => ({
   name: 'home',
   hash: '#works',
@@ -83,13 +86,14 @@ watchEffect(() => {
         <p v-reveal="{ delay: 0.1 }" class="sol-heading">{{ page.solution.heading }}</p>
 
         <div class="sol-body" :class="page.solution.layout">
-          <DeviceMockup
+          <figure
             v-if="page.solution.layout === 'device-side'"
             v-reveal="{ from: 'scale', delay: 0.15 }"
-            class="side-device"
-            v-bind="page.solution.device"
-            :alt="`${page.title.join(' ')} ${t('project.screenAlt')}`"
-          />
+            class="device-figure side-device"
+          >
+            <DeviceMockup v-bind="page.solution.device" :alt="`${page.title.join(' ')} ${t('project.screenAlt')}`" />
+            <figcaption v-if="isMockup" class="mock-note">{{ t('project.mockupNote') }}</figcaption>
+          </figure>
 
           <ol
             class="steps"
@@ -116,14 +120,19 @@ watchEffect(() => {
           </ol>
         </div>
 
-        <div v-if="page.solution.layout !== 'device-side' && page.solution.device" v-reveal="'scale'" class="showcase">
+        <figure
+          v-if="page.solution.layout !== 'device-side' && page.solution.device"
+          v-reveal="'scale'"
+          class="device-figure showcase"
+        >
           <DeviceMockup
             class="big-device"
             v-bind="page.solution.device"
             :style="{ maxWidth: `${page.solution.device.width}px` }"
             :alt="`${page.title.join(' ')} ${t('project.screenAlt')}`"
           />
-        </div>
+          <figcaption v-if="isMockup" class="mock-note">{{ t('project.mockupNote') }}</figcaption>
+        </figure>
 
         <div v-if="page.solution.threads" v-reveal class="threads">
           <div class="threads-shot">
@@ -453,10 +462,24 @@ watchEffect(() => {
   line-height: 1.95;
 }
 
+.device-figure {
+  margin: 0;
+}
+
 .showcase {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   padding: 32px 0 16px;
+}
+
+/* “此為示意畫面…” under the front-end projects' device mockups */
+.mock-note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--c-text-muted);
+  text-align: center;
 }
 
 .big-device {

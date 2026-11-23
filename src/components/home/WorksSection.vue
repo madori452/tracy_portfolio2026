@@ -269,13 +269,42 @@ function onKey(e, i) {
   .row.flip .panel {
     order: 1;
   }
+  .heading {
+    height: auto;
+    padding: 48px 0 28px;
+  }
+  /* 分類標籤：不換行，高度自動，與下方作品圖留出間距 */
   .tabs {
-    height: 64px;
-    padding: 8px;
-    margin: 0 var(--gutter);
+    height: auto;
+    gap: 4px;
+    padding: 6px;
+    margin: 0 var(--gutter) 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
   }
   .tab {
-    font-size: 16px;
+    flex: 1 0 auto;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 觸控裝置點擊後 :hover 會殘留，手機版不套用 hover 顏色 */
+  .tab:hover:not(.active) {
+    color: var(--c-text);
+  }
+  .title {
+    font-size: 22px;
+  }
+  .text {
+    gap: 20px;
+  }
+  .tags {
+    gap: 8px;
   }
   .desc,
   .row.ai .desc,

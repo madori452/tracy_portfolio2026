@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useTheme } from "../composables/useTheme";
 import { useLocale } from "../composables/useLocale";
@@ -39,10 +39,36 @@ function switchLang(key) {
   });
 }
 
-watch(
-  () => route.fullPath,
-  () => (menuOpen.value = false),
-);
+const closeMenu = () => (menuOpen.value = false);
+
+watch(() => route.fullPath, closeMenu);
+
+// 手機選單打開時鎖住背景頁面捲動
+watch(menuOpen, (open) => {
+  document.documentElement.style.overflow = open ? "hidden" : "";
+});
+
+function onKeydown(e) {
+  if (e.key === "Escape") closeMenu();
+}
+
+// 視窗放大回桌機版面時自動關閉選單
+const desktopMq =
+  typeof window !== "undefined" ? window.matchMedia("(min-width: 901px)") : null;
+function onMqChange(e) {
+  if (e.matches) closeMenu();
+}
+
+onMounted(() => {
+  window.addEventListener("keydown", onKeydown);
+  desktopMq?.addEventListener("change", onMqChange);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKeydown);
+  desktopMq?.removeEventListener("change", onMqChange);
+  document.documentElement.style.overflow = "";
+});
 </script>
 
 <template>
@@ -65,6 +91,7 @@ watch(
 
       <button
         class="menu-btn"
+        :class="{ open: menuOpen }"
         :aria-expanded="menuOpen"
         aria-controls="site-links"
         @click="menuOpen = !menuOpen"
@@ -80,6 +107,7 @@ watch(
             :to="link.to"
             class="link"
             :class="{ active: activeKey === link.key }"
+            @click="closeMenu"
           >
             {{ link.label }}
           </RouterLink>
@@ -89,6 +117,7 @@ watch(
             class="link"
             target="_blank"
             rel="noopener"
+            @click="closeMenu"
           >
             {{ link.label }}
           </a>
@@ -303,6 +332,20 @@ watch(
   height: 2px;
   border-radius: 2px;
   background: var(--c-text);
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+
+/* 漢堡圖示 → ✕ */
+.menu-btn.open .bar:nth-child(2) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-btn.open .bar:nth-child(3) {
+  opacity: 0;
+}
+.menu-btn.open .bar:nth-child(4) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .sr-only {
@@ -323,16 +366,111 @@ watch(
     top: 80px;
     left: 0;
     right: 0;
+    height: calc(100vh - 80px);
+    height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 24px 20px 28px;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 calc(40px + env(safe-area-inset-bottom));
     background: var(--c-nav-bg);
-    box-shadow: var(--nav-shadow);
-    display: none;
+    border-top: 1px solid var(--c-border, rgba(0, 0, 0, 0.06));
+    /* 隱藏狀態：保留在版面中，開關都能淡入淡出 */
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s linear 0.25s;
   }
 
   .links.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+  }
+
+  /* 項目依序往上浮現 */
+  .links > * {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .links.open > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .links.open > :nth-child(1) { transition-delay: 0.04s; }
+  .links.open > :nth-child(2) { transition-delay: 0.08s; }
+  .links.open > :nth-child(3) { transition-delay: 0.12s; }
+  .links.open > :nth-child(4) { transition-delay: 0.16s; }
+  .links.open > :nth-child(5) { transition-delay: 0.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .links,
+    .links > *,
+    .bar {
+      transition: none !important;
+    }
+  }
+
+  /* 滿版列表與分隔線 */
+  .link {
+    display: block;
+    padding: 18px 20px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--c-border, rgba(0, 0, 0, 0.08));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .link:active {
+    background: var(--c-border, rgba(0, 0, 0, 0.04));
+  }
+
+  /* 目前頁面：左側紫色短線取代底線 */
+  .link::after {
+    left: 0;
+    right: auto;
+    top: 18px;
+    bottom: 18px;
+    width: 3px;
+    height: auto;
+    transform: scaleY(0);
+  }
+
+  /* 觸控裝置點擊後 :hover 會殘留，只顯示目前頁面的標示 */
+  .link:hover::after {
+    transform: scaleY(0);
+  }
+  .link:hover {
+    color: var(--c-nav-link);
+  }
+  .link.active,
+  .link.active:hover {
+    color: var(--c-text);
+  }
+  .link.active::after {
+    transform: scaleY(1);
+  }
+
+  .lang {
+    padding: 20px 20px 0;
+  }
+
+  /* 加大 CH / EN 的點擊範圍 */
+  .lang-btn {
+    padding: 8px 4px;
+  }
+
+  .theme-toggle {
+    margin: 16px 20px 0;
+    align-self: flex-start;
   }
 }
 </style>

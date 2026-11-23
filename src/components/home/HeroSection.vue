@@ -7,7 +7,7 @@ import { useLocale } from '../../composables/useLocale'
 import { appReady } from '../../composables/useAppReady'
 
 const { theme } = useTheme()
-const { t } = useLocale()
+const { t, isEn } = useLocale()
 const base = computed(() => `/assets/hero-${theme.value}`)
 
 // Typewriter title. Untyped characters stay in the layout (hidden) so nothing shifts.
@@ -108,10 +108,13 @@ const particles = Array.from({ length: 20 }, () => {
           {{ line.slice(0, shown(i)) }}<span v-if="cursorLine === i" class="cursor" :class="{ done: typingDone }" /><span class="untyped">{{ line.slice(shown(i)) }}</span>
         </span>
       </h1>
-      <p class="lead">
+      <!-- English is much longer: .lead-en narrows it and breaks after “&” (each item stays whole) -->
+      <p class="lead" :class="{ 'lead-en': isEn }">
         <template v-for="(item, i) in t('hero.lead')" :key="i">
-          <template v-if="i">&nbsp;&nbsp;{{ t('hero.and') }}&nbsp;&nbsp;</template>
-          <span class="num">{{ item.num }}</span>{{ item.text }}
+          <!-- EN: a plain space after “&” is the line-break point and collapses, so line 2 isn't indented -->
+          <template v-if="i && isEn">&nbsp;&nbsp;{{ `${t('hero.and')} ` }}</template>
+          <template v-else-if="i">&nbsp;&nbsp;{{ t('hero.and') }}&nbsp;&nbsp;</template>
+          <span class="lead-item"><span class="num">{{ item.num }}</span>{{ item.text }}</span>
         </template>
       </p>
       <RouterLink :to="{ name: 'home', hash: '#about' }" class="cta">{{ t('hero.cta') }}</RouterLink>
@@ -400,6 +403,15 @@ const particles = Array.from({ length: 20 }, () => {
   font-size: 20px;
   letter-spacing: 0.4px;
   color: var(--c-text);
+}
+
+.lead-en {
+  max-width: 420px; /* keeps clear of the illustration (starts ~420px right of the text) */
+  line-height: 1.5;
+}
+
+.lead-en .lead-item {
+  white-space: nowrap;
 }
 
 .num {

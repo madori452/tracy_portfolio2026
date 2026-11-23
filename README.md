@@ -34,3 +34,9 @@ npm run build    # 輸出到 dist/
 - 舊的 `?lang=en` 連結仍可用，會自動轉到 `/#/en`
 - 介面文字與首頁內容：`src/i18n/messages.js`（`zh` / `en` 兩組）
 - 作品英文內容：`src/data/projects.en.js`（只放文字，版面設定沿用 `projects.js`）
+
+## 給 Claude 的指示
+
+- 所有回答、說明、程式碼註解與 commit 訊息一律使用**繁體中文**
+- 技術名詞、程式碼、檔名與指令維持原文（例如 `projects.js`、`npm run build`）
+- 只有在修改英文內容（`projects.en.js`、`messages.js` 的 `en`）時才寫英文

@@ -32,7 +32,9 @@ const router = createRouter({
     // switching CH / EN on the same page keeps the scroll position
     if (to.name === from.name && to.params.slug === from.params.slug && to.params.lang !== from.params.lang) return false
     if (to.hash) return { el: to.hash, top: 80, behavior: 'smooth' }
-    return { top: 0 }
+    // new page: jump to the top instantly. A smooth scroll (html has scroll-behavior: smooth)
+    // would sweep past the lower sections and play their fade-ins before you get there.
+    return { top: 0, behavior: 'instant' }
   },
 })
 
