@@ -4,6 +4,7 @@
   --c-primary-soft: #c084fc;     /* primary/main02 */
   --c-primary-deep: #430077;     /* primary/main03 */
   --c-sky: #94d8ff;              /* primary/main04 */
+  --c-periwinkle: #b7c1f8;       /* 前端作品圖底色 */
 
   --c-accent: var(--c-primary);  /* section titles, links */
   --c-text: #061e2f;             /* Text/blcak01 */
