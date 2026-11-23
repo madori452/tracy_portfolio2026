@@ -1,26 +1,77 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import LayeredArt from '../LayeredArt.vue'
 import { hero } from '../../data/illustrations'
 import { useTheme } from '../../composables/useTheme'
 import { useLocale } from '../../composables/useLocale'
+import { appReady } from '../../composables/useAppReady'
 
 const { theme } = useTheme()
 const { t } = useLocale()
 const base = computed(() => `/assets/hero-${theme.value}`)
 
-// Dark-mode grid is drawn as individual 20%-opacity lines (light uses two grouped SVGs)
-const darkV = [
-  [131.76, 'line6'], [318.8, 'line5'], [505.83, 'line5'], [692.87, 'line5'],
-  [879.9, 'line5'], [1066.93, 'line3'], [1253.97, 'line5'],
-]
-const darkH = [
-  [68.86, 'line8'], [252.13, 'line7'], [435.41, 'line7'], [618.68, 'line7'],
-]
+// Typewriter title. Untyped characters stay in the layout (hidden) so nothing shifts.
+const titleLines = ['Hi, I am Tracy,', 'FrontEnd Engineer']
+const total = titleLines.join('').length
+const typed = ref(0)
+const typingDone = computed(() => typed.value >= total)
+let timer = null
+
+// characters of line i that are already typed
+const shown = (i) => {
+  const before = titleLines.slice(0, i).join('').length
+  return Math.max(0, Math.min(titleLines[i].length, typed.value - before))
+}
+// the cursor sits on the line currently being typed (last line once finished)
+const cursorLine = computed(() => {
+  let n = typed.value
+  for (let i = 0; i < titleLines.length; i++) {
+    if (n < titleLines[i].length || i === titleLines.length - 1) return i
+    n -= titleLines[i].length
+  }
+  return 0
+})
+
+function startTyping() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typed.value = total
+    return
+  }
+  const tick = () => {
+    typed.value++
+    if (typed.value >= total) return
+    // brief pause at the end of each line
+    const atLineEnd = titleLines.some((_, i) => typed.value === titleLines.slice(0, i + 1).join('').length)
+    timer = setTimeout(tick, atLineEnd ? 250 : 40 + Math.random() * 30)
+  }
+  timer = setTimeout(tick, 300)
+}
+
+// Wait for the loading screen to clear (immediate when coming back from another page)
+onMounted(() => {
+  if (appReady.value) startTyping()
+  else watch(appReady, (ready) => ready && startTyping(), { once: true })
+})
+onBeforeUnmount(() => clearTimeout(timer))
+
+// Floating code symbols (background animation, ref: codepen.io/Kan3an/pen/qEZzbom).
+// Random start/speed per symbol; negative delays so they're already drifting on load.
+const SYMBOLS = ['{', '}', '[', ']', '(', ')', '<', '>', '/', '*', '=', '+', ';', ':', '&', '|', '%', '$', '#', '@']
+const particles = Array.from({ length: 20 }, () => {
+  const dur = 10 + Math.random() * 10
+  return {
+    char: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+    style: {
+      left: `${Math.random() * 100}%`,
+      animationDuration: `${dur}s`,
+      animationDelay: `${-Math.random() * dur}s`,
+    },
+  }
+})
 </script>
 
 <template>
-  <section class="hero" id="top">
+  <section class="hero" :class="{ in: appReady, typed: typingDone }" id="top">
     <!-- 1440-wide decorative stage, centred -->
     <div class="stage" aria-hidden="true">
       <div class="glow">
@@ -32,18 +83,12 @@ const darkH = [
         </div>
       </div>
 
-      <template v-if="theme === 'light'">
-        <img class="grid-v" src="/assets/hero-light/grid-v.svg" alt="" />
-        <div class="grid-h"><div class="grid-h-inner"><img src="/assets/hero-light/grid-h.svg" alt="" /></div></div>
-      </template>
-      <template v-else>
-        <div v-for="[x, f] in darkV" :key="`v${x}`" class="line-v" :style="{ left: `${x}px` }">
-          <img :src="`/assets/hero-dark/${f}.svg`" alt="" />
-        </div>
-        <div v-for="[y, f] in darkH" :key="`h${y}`" class="line-h" :style="{ top: `${y}px` }">
-          <img :src="`/assets/hero-dark/${f}.svg`" alt="" />
-        </div>
-      </template>
+      <!-- moving grid: same spacing / colour as the Figma grid, drifts one cell per loop -->
+      <div class="grid"><div class="grid-move" /></div>
+
+      <div class="particles">
+        <span v-for="(p, i) in particles" :key="i" class="particle" :style="p.style">{{ p.char }}</span>
+      </div>
 
       <LayeredArt
         class="art"
@@ -58,7 +103,11 @@ const darkH = [
     </div>
 
     <div class="content">
-      <h1 class="title">Hi, I am Tracy,<br />FrontEnd Engineer</h1>
+      <h1 class="title" :aria-label="titleLines.join(' ')">
+        <span v-for="(line, i) in titleLines" :key="i" class="type-line" aria-hidden="true">
+          {{ line.slice(0, shown(i)) }}<span v-if="cursorLine === i" class="cursor" :class="{ done: typingDone }" /><span class="untyped">{{ line.slice(shown(i)) }}</span>
+        </span>
+      </h1>
       <p class="lead">
         <template v-for="(item, i) in t('hero.lead')" :key="i">
           <template v-if="i">&nbsp;&nbsp;{{ t('hero.and') }}&nbsp;&nbsp;</template>
@@ -155,71 +204,168 @@ const darkH = [
   height: 100%;
 }
 
-/* light grid */
-.grid-v {
-  left: 131.76px;
-  top: 13px;
-  width: 1122.204px;
-  height: 639px;
+/* entrance (after the loader): illustration and scroll hint;
+   lead and button fade in once the typewriter title has finished */
+.hero:not(.in) :is(.art, .scroll-down),
+.hero:not(.typed) :is(.lead, .cta) {
+  opacity: 0;
 }
 
-.grid-h {
+.hero.in .art {
+  animation: hero-in-art 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+}
+
+.hero.typed .lead {
+  animation: hero-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+.hero.typed .cta {
+  animation: hero-in-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards;
+}
+
+.hero.in .scroll-down {
+  animation: hero-in-fade 1s ease 1.6s backwards;
+}
+
+@keyframes hero-in-art {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+}
+
+@keyframes hero-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes hero-in-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes hero-in-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* typewriter title */
+.type-line {
+  display: block;
+  white-space: pre;
+}
+
+.untyped {
+  visibility: hidden;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin: 0 2px -0.08em;
+  border-radius: 2px;
+  background: var(--hero-number);
+  text-shadow: none;
+}
+
+/* blink only once typing has finished (solid while typing reads better) */
+.cursor.done {
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* moving grid — cell size and first-line offset match the Figma grid (x 131.76, y 68.86) */
+.grid {
   position: absolute;
-  left: 0;
-  top: 68.86px;
-  width: 1440px;
-  height: 549.815px;
+  inset: 0;
+  overflow: hidden;
 }
 
-.grid-h-inner {
+.grid-move {
+  --cell-x: 187.035px;
+  --cell-y: 183.273px;
   position: absolute;
-  left: 445.09px;
-  top: -445.09px;
-  width: 549.815px;
-  height: 1440px;
-  transform: rotate(90deg);
-}
-
-.grid-h-inner img {
-  top: 0;
-  bottom: 0;
-  left: -0.18%;
+  /* one extra cell on the top/left so the drift never shows an edge */
+  top: calc(-1 * var(--cell-y));
+  left: calc(-1 * var(--cell-x));
   right: 0;
-  width: 100.18%;
-  height: 100%;
+  bottom: 0;
+  background-image:
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(var(--hero-grid) 1px, transparent 1px);
+  background-size: var(--cell-x) var(--cell-y);
+  background-position: calc(131.76px + var(--cell-x)) calc(68.86px + var(--cell-y));
+  animation: grid-drift 20s linear infinite;
+  will-change: transform;
 }
 
-/* dark grid */
-.line-v {
+@keyframes grid-drift {
+  to {
+    transform: translate(var(--cell-x), var(--cell-y));
+  }
+}
+
+/* floating code symbols */
+.particles {
   position: absolute;
-  top: 13px;
-  width: 1px;
-  height: 639px;
-  opacity: 0.2;
+  inset: 0;
+  overflow: hidden;
 }
 
-.line-v img {
-  /* line SVGs are horizontal; rotate them upright */
-  left: -319px;
-  top: 319px;
-  width: 639px;
-  height: 1px;
-  transform: rotate(-90deg);
-}
-
-.line-h {
+.particle {
   position: absolute;
-  left: 0;
-  width: 1440px;
-  height: 1px;
-  opacity: 0.2;
+  top: 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--hero-number);
+  opacity: 0;
+  animation: particle-float 15s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.line-h img {
-  top: -1px;
-  left: 0;
-  width: 100%;
-  height: 1px;
+/* rise from below the hero to the top, then sink back */
+@keyframes particle-float {
+  0%,
+  100% {
+    transform: translateY(680px) rotate(0deg);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 0.12;
+  }
+  50% {
+    transform: translateY(-40px) rotate(180deg);
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero :is(.art, .lead, .cta, .scroll-down) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .cursor.done {
+    animation: none;
+  }
+  .grid-move {
+    animation: none;
+  }
+  .particles {
+    display: none;
+  }
 }
 
 .art {

@@ -10,8 +10,8 @@ const { t } = useLocale()
       <div class="glow-rot"><img src="/assets/about/future-glow.png" alt="" /></div>
     </div>
     <div class="container inner">
-      <h2 class="section-title">About Future</h2>
-      <div class="text">
+      <h2 v-reveal="'down'" class="section-title">About Future</h2>
+      <div v-reveal="{ delay: 0.1 }" class="text">
         <p v-for="(para, i) in t('future')" :key="i">
           <template v-for="(line, j) in para" :key="j"><br v-if="j" />{{ line }}</template>
         </p>

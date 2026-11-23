@@ -6,7 +6,8 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm start        # 啟動開發伺服器並自動開啟瀏覽器 http://localhost:5173
+npm run dev      # 只啟動開發伺服器（不開瀏覽器）
 npm run build    # 輸出到 dist/
 ```
 

@@ -29,9 +29,9 @@ function onKey(e, i) {
 
 <template>
   <section class="works" id="works">
-    <h2 class="section-title heading">My Works</h2>
+    <h2 v-reveal="'down'" class="section-title heading">My Works</h2>
 
-    <div class="tabs" role="tablist" :aria-label="t('works.categoriesLabel')">
+    <div v-reveal="{ delay: 0.1 }" class="tabs" role="tablist" :aria-label="t('works.categoriesLabel')">
       <button
         v-for="(c, i) in categories"
         :key="c.key"
@@ -52,6 +52,7 @@ function onKey(e, i) {
         <article
           v-for="(p, i) in list"
           :key="p.slug"
+          v-reveal="'scale'"
           class="row"
           :class="[p.category, { flip: (i + (active === 'frontend' ? 0 : 1)) % 2 === 1 }]"
         >
@@ -200,6 +201,8 @@ function onKey(e, i) {
   transition: transform 0.4s ease;
 }
 
+.row:hover .device,
+.row:hover .shot,
 .panel:hover .device,
 .panel:hover .shot {
   transform: scale(1.03);

@@ -23,15 +23,15 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
     </div>
 
     <div class="container inner">
-      <h2 class="section-title">About Me</h2>
+      <h2 v-reveal="'down'" class="section-title">About Me</h2>
 
       <div class="intro">
-        <div class="bio">
+        <div v-reveal class="bio">
           <p v-for="(para, i) in t('about.bio')" :key="i">
             <template v-for="(line, j) in para" :key="j"><br v-if="j" />{{ line }}</template>
           </p>
         </div>
-        <div class="pic">
+        <div v-reveal="{ from: 'scale', delay: 0.15 }" class="pic">
           <div class="photo">
             <img src="/assets/about/photo.png" :alt="t('about.photoAlt')" />
             <span class="photo-tint" />
@@ -39,10 +39,15 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
         </div>
       </div>
 
-      <h2 class="section-title" id="skills">Skills</h2>
+      <h2 v-reveal="'down'" class="section-title" id="skills">Skills</h2>
 
       <div class="skills">
-        <article v-for="s in skills" :key="s.title" class="card">
+        <article
+          v-for="(s, i) in skills"
+          :key="s.title"
+          v-reveal="{ delay: i * 0.1 }"
+          class="card"
+        >
           <h3 class="card-title">{{ s.title }}</h3>
           <p class="card-sub">{{ s.subtitle }}</p>
           <div class="card-body">

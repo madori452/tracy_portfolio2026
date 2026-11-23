@@ -1,10 +1,10 @@
 <template>
   <footer class="footer" id="contact">
-    <h2 class="title">Contact Me</h2>
-    <p class="email">
+    <h2 v-reveal="'down'" class="title">Contact Me</h2>
+    <p v-reveal="{ delay: 0.1 }" class="email">
       email: <a href="mailto:madori452@gmail.com">madori452@gmail.com</a>
     </p>
-    <p class="copy">2026 © Design by Tracy</p>
+    <p v-reveal="{ from: 'fade', delay: 0.2 }" class="copy">2026 © Design by Tracy</p>
   </footer>
 </template>
 

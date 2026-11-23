@@ -36,25 +36,26 @@ watchEffect(() => {
 </script>
 
 <template>
-  <article v-if="project" class="project">
+  <!-- keyed by slug so prev / next re-mounts the page and replays the reveals -->
+  <article v-if="project" :key="slug" class="project">
     <!-- Intro / cover -->
     <header class="intro">
-      <img class="intro-cover" :src="cover" alt="" />
+      <img v-reveal="{ from: 'fade', duration: 1.2 }" class="intro-cover" :src="cover" alt="" />
       <div class="intro-inner">
-        <RouterLink :to="backLink" class="back">
+        <RouterLink v-reveal="'fade'" :to="backLink" class="back">
           <img :src="`/assets/projects/arrow-left${theme === 'dark' ? '-dark' : ''}.svg`" alt="" />
           {{ t('project.back') }}
         </RouterLink>
-        <h1 class="title">
+        <h1 v-reveal class="title">
           <span v-for="t in page.title" :key="t" class="title-line">{{ t }}</span>
         </h1>
-        <p class="subtitle">{{ page.subtitle }}</p>
+        <p v-reveal="{ delay: 0.15 }" class="subtitle">{{ page.subtitle }}</p>
       </div>
     </header>
 
     <!-- Technology -->
     <section class="band surface">
-      <div class="wrap split">
+      <div v-reveal class="wrap split">
         <h2 class="h2 label">Technology</h2>
         <dl class="tech">
           <div v-for="[k, v] in page.tech" :key="k" class="tech-row">
@@ -67,7 +68,7 @@ watchEffect(() => {
 
     <!-- Overview -->
     <section class="band">
-      <div class="wrap split overview">
+      <div v-reveal class="wrap split overview">
         <h2 class="h2 label">Overview</h2>
         <div class="body-lg">
           <p v-for="p in page.overview" :key="p">{{ p }}</p>
@@ -78,12 +79,13 @@ watchEffect(() => {
     <!-- Solution -->
     <section class="band surface">
       <div class="wrap solution">
-        <h2 class="h2">Solution</h2>
-        <p class="sol-heading">{{ page.solution.heading }}</p>
+        <h2 v-reveal class="h2">Solution</h2>
+        <p v-reveal="{ delay: 0.1 }" class="sol-heading">{{ page.solution.heading }}</p>
 
         <div class="sol-body" :class="page.solution.layout">
           <DeviceMockup
             v-if="page.solution.layout === 'device-side'"
+            v-reveal="{ from: 'scale', delay: 0.15 }"
             class="side-device"
             v-bind="page.solution.device"
             :alt="`${page.title.join(' ')} ${t('project.screenAlt')}`"
@@ -94,7 +96,12 @@ watchEffect(() => {
             :class="[page.solution.layout, { above: page.solution.numberAbove }]"
             :style="page.solution.gap ? { gap: `${page.solution.gap}px` } : null"
           >
-            <li v-for="(s, i) in page.solution.steps" :key="i" class="step">
+            <li
+              v-for="(s, i) in page.solution.steps"
+              :key="i"
+              v-reveal="{ delay: i * 0.12 }"
+              class="step"
+            >
               <div class="step-head">
                 <span class="step-num">{{ pad(i + 1) }}</span>
                 <span class="step-line" />
@@ -109,7 +116,7 @@ watchEffect(() => {
           </ol>
         </div>
 
-        <div v-if="page.solution.layout !== 'device-side' && page.solution.device" class="showcase">
+        <div v-if="page.solution.layout !== 'device-side' && page.solution.device" v-reveal="'scale'" class="showcase">
           <DeviceMockup
             class="big-device"
             v-bind="page.solution.device"
@@ -118,7 +125,7 @@ watchEffect(() => {
           />
         </div>
 
-        <div v-if="page.solution.threads" class="threads">
+        <div v-if="page.solution.threads" v-reveal class="threads">
           <div class="threads-shot">
             <img :src="page.solution.threads.src" :alt="t('project.threadsAlt')" loading="lazy" />
           </div>
@@ -138,12 +145,12 @@ watchEffect(() => {
     <!-- Results (optional) -->
     <section v-if="page.results" class="band">
       <div class="wrap results">
-        <h2 class="h2">Results</h2>
-        <p class="sol-heading regular">{{ page.results.heading }}</p>
-        <p class="note">{{ page.results.note }}</p>
+        <h2 v-reveal class="h2">Results</h2>
+        <p v-reveal="{ delay: 0.1 }" class="sol-heading regular">{{ page.results.heading }}</p>
+        <p v-reveal="{ delay: 0.15 }" class="note">{{ page.results.note }}</p>
         <dl class="stats">
-          <div v-for="[n, l] in page.results.stats" :key="l" class="stat">
-            <dt class="stat-num">{{ n }}</dt>
+          <div v-for="([n, l], i) in page.results.stats" :key="l" v-reveal="{ delay: 0.2 + i * 0.12 }" class="stat">
+            <dt v-count-up class="stat-num">{{ n }}</dt>
             <dd class="stat-label">{{ l }}</dd>
           </div>
         </dl>
@@ -152,7 +159,7 @@ watchEffect(() => {
 
     <!-- Learnings (optional) -->
     <section v-if="page.learnings" class="band surface">
-      <div class="wrap split top">
+      <div v-reveal class="wrap split top">
         <h2 class="h2 label">Learnings</h2>
         <div class="body-lg">
           <p v-for="l in page.learnings" :key="l">{{ l }}</p>
@@ -161,7 +168,7 @@ watchEffect(() => {
     </section>
 
     <!-- Previous / next -->
-    <nav class="pager" :aria-label="t('project.pager')">
+    <nav v-reveal="'fade'" class="pager" :aria-label="t('project.pager')">
       <RouterLink :to="`/works/${nav.prev.slug}`" class="pager-link">
         <span class="pager-hint">{{ t('project.prev') }}</span>
         <span class="pager-title">{{ nav.prev.navTitle }}</span>

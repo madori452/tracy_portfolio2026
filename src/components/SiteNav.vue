@@ -161,10 +161,30 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
 }
 
 .link {
+  position: relative;
   font-size: 16px;
   line-height: 1.5;
   color: var(--c-nav-link);
   transition: color 0.2s ease;
+}
+
+/* underline that grows from the centre on hover / active */
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.link:hover::after,
+.link.active::after {
+  transform: scaleX(1);
 }
 
 .link.active {
