@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useTheme } from "../composables/useTheme";
 import { useLocale } from "../composables/useLocale";
+import resumeZh from "../resume/rsume_zh.pdf?url";
+import resumeEn from "../resume/rsume_en.pdf?url";
 
 const { theme, toggleTheme } = useTheme();
 const { locale, t } = useLocale();
@@ -12,11 +14,15 @@ const menuOpen = ref(false);
 
 const art = computed(() => `/assets/hero-${theme.value}`);
 
-// Drop your resume PDF into /public as resume.pdf
+// 履歷表依目前語言連到中文或英文版 PDF
 const links = computed(() => [
   { label: t("nav.about"), to: { name: "home", hash: "#about" }, key: "about" },
   { label: t("nav.works"), to: { name: "home", hash: "#works" }, key: "works" },
-  { label: t("nav.resume"), href: "/resume.pdf", key: "resume" },
+  {
+    label: t("nav.resume"),
+    href: locale.value === "en" ? resumeEn : resumeZh,
+    key: "resume",
+  },
 ]);
 
 const langs = [
