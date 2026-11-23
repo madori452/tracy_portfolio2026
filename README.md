@@ -27,7 +27,10 @@ npm run build    # 輸出到 dist/
 
 ## 中英文版
 
-- 導覽列 CH / EN 可切換，選擇會記在 localStorage；第一次造訪依瀏覽器語言決定
-- 網址加 `?lang=en`（例如 `https://你的網域/?lang=en`）可直接開英文版，方便寄給海外公司
+- 中英文是兩組網址，語言由網址決定：
+  - 中文：`/#/`、`/#/works/<slug>`
+  - 英文：`/#/en`、`/#/en/works/<slug>`（例如 `https://你的網域/#/en`，方便寄給海外公司）
+- 導覽列 CH / EN 會切到同一頁的另一個語言網址；站內連結用路由名稱（`{ name: 'project', params: { slug } }`），會自動維持目前語言
+- 舊的 `?lang=en` 連結仍可用，會自動轉到 `/#/en`
 - 介面文字與首頁內容：`src/i18n/messages.js`（`zh` / `en` 兩組）
 - 作品英文內容：`src/data/projects.en.js`（只放文字，版面設定沿用 `projects.js`）

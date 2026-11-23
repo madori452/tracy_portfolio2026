@@ -24,13 +24,13 @@ const cover = computed(() =>
 )
 
 const backLink = computed(() => ({
-  path: '/',
+  name: 'home',
   hash: '#works',
   query: { tab: project.value.category },
 }))
 
 watchEffect(() => {
-  if (!project.value) router.replace('/')
+  if (!project.value) router.replace({ name: 'home' })
   else document.title = `${page.value.title.join(locale.value === 'en' ? ' ' : '')} | Tracy`
 })
 </script>
@@ -169,11 +169,11 @@ watchEffect(() => {
 
     <!-- Previous / next -->
     <nav v-reveal="'fade'" class="pager" :aria-label="t('project.pager')">
-      <RouterLink :to="`/works/${nav.prev.slug}`" class="pager-link">
+      <RouterLink :to="{ name: 'project', params: { slug: nav.prev.slug } }" class="pager-link">
         <span class="pager-hint">{{ t('project.prev') }}</span>
         <span class="pager-title">{{ nav.prev.navTitle }}</span>
       </RouterLink>
-      <RouterLink :to="`/works/${nav.next.slug}`" class="pager-link next">
+      <RouterLink :to="{ name: 'project', params: { slug: nav.next.slug } }" class="pager-link next">
         <span class="pager-hint">{{ t('project.next') }}</span>
         <span class="pager-title">{{ nav.next.navTitle }}</span>
       </RouterLink>

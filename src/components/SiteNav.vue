@@ -1,40 +1,63 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { useTheme } from '../composables/useTheme'
-import { useLocale } from '../composables/useLocale'
+import { computed, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { useTheme } from "../composables/useTheme";
+import { useLocale } from "../composables/useLocale";
 
-const { theme, toggleTheme } = useTheme()
-const { locale, t, setLocale } = useLocale()
-const route = useRoute()
-const menuOpen = ref(false)
+const { theme, toggleTheme } = useTheme();
+const { locale, t } = useLocale();
+const route = useRoute();
+const router = useRouter();
+const menuOpen = ref(false);
 
-const art = computed(() => `/assets/hero-${theme.value}`)
+const art = computed(() => `/assets/hero-${theme.value}`);
 
-// Drop your résumé PDF into /public as resume.pdf
+// Drop your resume PDF into /public as resume.pdf
 const links = computed(() => [
-  { label: t('nav.about'), to: { path: '/', hash: '#about' }, key: 'about' },
-  { label: t('nav.works'), to: { path: '/', hash: '#works' }, key: 'works' },
-  { label: t('nav.resume'), href: '/resume.pdf', key: 'resume' },
-])
+  { label: t("nav.about"), to: { name: "home", hash: "#about" }, key: "about" },
+  { label: t("nav.works"), to: { name: "home", hash: "#works" }, key: "works" },
+  { label: t("nav.resume"), href: "/resume.pdf", key: "resume" },
+]);
 
 const langs = [
-  { key: 'zh', label: 'CH' },
-  { key: 'en', label: 'EN' },
-]
+  { key: "zh", label: "CH" },
+  { key: "en", label: "EN" },
+];
 
-const activeKey = computed(() => (route.name === 'project' ? 'works' : 'about'))
+const activeKey = computed(() =>
+  route.name === "project" ? "works" : "about",
+);
 
-watch(() => route.fullPath, () => (menuOpen.value = false))
+// CH / EN switch to the same page in the other language (/#/… ↔ /#/en/…)
+function switchLang(key) {
+  if (key === locale.value) return;
+  router.push({
+    name: route.name ?? "home",
+    params: { ...route.params, lang: key === "en" ? "en" : "" },
+    query: route.query,
+    hash: route.hash,
+  });
+}
+
+watch(
+  () => route.fullPath,
+  () => (menuOpen.value = false),
+);
 </script>
 
 <template>
   <header class="nav">
     <div class="nav-inner">
-      <RouterLink to="/" class="logo" :aria-label="t('nav.home')">
+      <RouterLink
+        :to="{ name: 'home' }"
+        class="logo"
+        :aria-label="t('nav.home')"
+      >
         <span class="logo-mark">
           <span class="logo-clip">
-            <span class="logo-bleed"><img :src="`${art}/logo.svg`" alt="" /></span>
+            <span class="logo-bleed"
+              ><img :src="`${art}/logo.svg`" alt=""
+            /></span>
           </span>
         </span>
         <span class="logo-text">Tracy</span>
@@ -46,7 +69,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
         aria-controls="site-links"
         @click="menuOpen = !menuOpen"
       >
-        <span class="sr-only">{{ t('nav.menu') }}</span>
+        <span class="sr-only">{{ t("nav.menu") }}</span>
         <span class="bar" /><span class="bar" /><span class="bar" />
       </button>
 
@@ -60,7 +83,13 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
           >
             {{ link.label }}
           </RouterLink>
-          <a v-else :href="link.href" class="link" target="_blank" rel="noopener">
+          <a
+            v-else
+            :href="link.href"
+            class="link"
+            target="_blank"
+            rel="noopener"
+          >
             {{ link.label }}
           </a>
         </template>
@@ -73,7 +102,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
               :class="{ current: locale === l.key }"
               :aria-pressed="locale === l.key"
               :lang="l.key === 'en' ? 'en' : 'zh-Hant'"
-              @click="setLocale(l.key)"
+              @click="switchLang(l.key)"
             >
               {{ l.label }}
             </button>
@@ -88,7 +117,9 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
         >
           <img class="toggle-dot" :src="`${art}/toggle-dot.svg`" alt="" />
           <img class="toggle-icon" :src="`${art}/keyboard.png`" alt="" />
-          <span class="toggle-label">{{ theme === 'dark' ? 'Dark' : 'Light' }}</span>
+          <span class="toggle-label">{{
+            theme === "dark" ? "Dark" : "Light"
+          }}</span>
         </button>
       </nav>
     </div>
@@ -170,7 +201,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
 
 /* underline that grows from the centre on hover / active */
 .link::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;

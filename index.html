@@ -21,13 +21,18 @@
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }
-      // Language: ?lang=en|zh in the URL > saved choice > browser language.
+      // Language comes from the URL: /#/en/... = English, anything else = 中文.
+      // Old links with ?lang=en|zh are rewritten to the matching /#/en or /#/ URL.
       try {
-        var m = location.href.match(/[?&]lang=(en|zh)\b/);
-        var l = m ? m[1] : localStorage.getItem('locale');
-        if (!l) l = /^zh/i.test(navigator.language) ? 'zh' : 'en';
-        if (m) localStorage.setItem('locale', l);
-        document.documentElement.lang = l === 'en' ? 'en' : 'zh-Hant';
+        var m = location.search.match(/[?&]lang=(en|zh)\b/);
+        if (m) {
+          var rest = location.hash.replace(/^#\/?(en(?=\/|\?|$)\/?)?/, '');
+          var search = location.search.replace(/[?&]lang=(en|zh)\b/, '').replace(/^&/, '?');
+          var prefix = m[1] === 'en' ? 'en' + (rest && rest[0] !== '?' ? '/' : '') : '';
+          history.replaceState(null, '', location.pathname + search + '#/' + prefix + rest);
+        }
+        var isEn = /^#\/en(\/|\?|#|$)/.test(location.hash);
+        document.documentElement.lang = isEn ? 'en' : 'zh-Hant';
       } catch (e) {}
     </script>
     <style>

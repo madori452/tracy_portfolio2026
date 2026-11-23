@@ -1,4 +1,5 @@
 <script setup>
+import BlurBlobs from '../BlurBlobs.vue'
 import { useLocale } from '../../composables/useLocale'
 
 const { t } = useLocale()
@@ -6,6 +7,7 @@ const { t } = useLocale()
 
 <template>
   <section class="future" id="future">
+    <BlurBlobs />
     <div class="glow" aria-hidden="true">
       <div class="glow-rot"><img src="/assets/about/future-glow.png" alt="" /></div>
     </div>

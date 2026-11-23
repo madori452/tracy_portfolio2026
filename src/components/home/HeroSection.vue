@@ -114,13 +114,13 @@ const particles = Array.from({ length: 20 }, () => {
           <span class="num">{{ item.num }}</span>{{ item.text }}
         </template>
       </p>
-      <RouterLink :to="{ path: '/', hash: '#about' }" class="cta">{{ t('hero.cta') }}</RouterLink>
+      <RouterLink :to="{ name: 'home', hash: '#about' }" class="cta">{{ t('hero.cta') }}</RouterLink>
     </div>
 
-    <a href="#about" class="scroll-down">
+    <RouterLink :to="{ name: 'home', hash: '#about' }" class="scroll-down">
       <img :src="`${base}/mouse.svg`" alt="" />
       <span>scroll down</span>
-    </a>
+    </RouterLink>
   </section>
 </template>
 

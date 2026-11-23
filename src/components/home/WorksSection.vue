@@ -64,11 +64,11 @@ function onKey(e, i) {
             <div class="desc">
               <p v-for="line in p.card.desc" :key="line">{{ line }}</p>
             </div>
-            <RouterLink :to="`/works/${p.slug}`" class="btn-outline">{{ t('works.more') }}</RouterLink>
+            <RouterLink :to="{ name: 'project', params: { slug: p.slug } }" class="btn-outline">{{ t('works.more') }}</RouterLink>
           </div>
 
           <RouterLink
-            :to="`/works/${p.slug}`"
+            :to="{ name: 'project', params: { slug: p.slug } }"
             class="panel"
             :style="{ background: p.card.panel.bg }"
             :aria-label="`${p.card.title} — ${t('works.more')}`"

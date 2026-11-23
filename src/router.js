@@ -1,23 +1,45 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
+import { useLocale } from './composables/useLocale'
 
 // Hash history so the built site works on any static host (GitHub Pages etc.)
 // without server-side rewrite rules.
-export default createRouter({
+//
+// The language lives in the URL:  /#/  /#/works/:slug        → 中文
+//                                 /#/en  /#/en/works/:slug   → English
+// Links use route *names* (e.g. { name: 'project', params: { slug } }); Vue Router
+// keeps the parent's optional :lang param, so they stay in the current language.
+const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', name: 'home', component: HomeView },
     {
-      path: '/works/:slug',
-      name: 'project',
-      component: () => import('./views/ProjectView.vue'),
-      props: true,
+      path: '/:lang(en)?',
+      children: [
+        { path: '', name: 'home', component: HomeView },
+        {
+          path: 'works/:slug',
+          name: 'project',
+          component: () => import('./views/ProjectView.vue'),
+          props: (route) => ({ slug: route.params.slug }),
+        },
+      ],
     },
-    { path: '/:pathMatch(.*)*', redirect: '/' },
+    // unknown paths → home page in the same language
+    { path: '/:pathMatch(.*)*', redirect: (to) => (/^\/en(\/|$)/.test(to.path) ? '/en' : '/') },
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved
+    // switching CH / EN on the same page keeps the scroll position
+    if (to.name === from.name && to.params.slug === from.params.slug && to.params.lang !== from.params.lang) return false
     if (to.hash) return { el: to.hash, top: 80, behavior: 'smooth' }
     return { top: 0 }
   },
 })
+
+const { setLocale } = useLocale()
+// block body on purpose: a guard's return value is treated as a redirect
+router.beforeEach((to) => {
+  setLocale(to.params.lang === 'en' ? 'en' : 'zh')
+})
+
+export default router

@@ -1,4 +1,5 @@
 <script setup>
+import BlurBlobs from '../BlurBlobs.vue'
 import { computed } from 'vue'
 import LayeredArt from '../LayeredArt.vue'
 import { useLocale } from '../../composables/useLocale'
@@ -18,6 +19,7 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
 
 <template>
   <section class="about" id="about">
+    <BlurBlobs />
     <div class="glow" aria-hidden="true">
       <div class="glow-rot"><img src="/assets/about/glow.png" alt="" /></div>
     </div>
