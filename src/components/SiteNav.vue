@@ -144,17 +144,21 @@ onBeforeUnmount(() => {
           </template>
         </span>
 
+        <!-- 開關：圓鈕在 Light 時靠左、Dark 時滑到右側，文字與底色跟著切換 -->
         <button
           class="theme-toggle"
           :class="theme"
+          role="switch"
+          :aria-checked="theme === 'dark'"
           :aria-label="theme === 'dark' ? t('nav.toLight') : t('nav.toDark')"
           @click="toggleTheme"
         >
-          <img class="toggle-dot" :src="`${art}/toggle-dot.svg`" alt="" />
-          <img class="toggle-icon" :src="`${art}/keyboard.png`" alt="" />
-          <span class="toggle-label">{{
-            theme === "dark" ? "Dark" : "Light"
-          }}</span>
+          <span class="toggle-label label-light" aria-hidden="true">Light</span>
+          <span class="toggle-label label-dark" aria-hidden="true">Dark</span>
+          <span class="toggle-knob">
+            <img class="toggle-dot" :src="`${art}/toggle-dot.svg`" alt="" />
+            <img class="toggle-icon" :src="`${art}/keyboard.png`" alt="" />
+          </span>
         </button>
       </nav>
     </div>
@@ -278,6 +282,7 @@ onBeforeUnmount(() => {
 }
 
 .theme-toggle {
+  --knob-travel: 50px; /* 89 − 8×2 − 23：圓鈕從左滑到右的距離 */
   position: relative;
   width: 89px;
   height: 35px;
@@ -285,33 +290,68 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: var(--c-primary);
   flex-shrink: 0;
+  isolation: isolate;
 }
 
-.theme-toggle.dark {
+/* 深色底（漸層無法直接 transition，用疊層淡入） */
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: linear-gradient(180deg, #8ec2ff 0%, #6749ff 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-.toggle-dot {
+.theme-toggle.dark::before {
+  opacity: 1;
+}
+
+.toggle-knob {
   position: absolute;
   left: 8px;
   top: 6px;
   width: 23px;
   height: 23px;
-  transition: transform 0.25s ease;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* 略帶回彈 */
+}
+
+.theme-toggle.dark .toggle-knob {
+  transform: translateX(var(--knob-travel));
+}
+
+.theme-toggle:active .toggle-knob {
+  width: 27px; /* 按下時圓鈕稍微拉長，像實體開關 */
+}
+
+.theme-toggle.dark:active .toggle-knob {
+  margin-left: -4px;
+}
+
+.toggle-dot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .toggle-icon {
   position: absolute;
-  left: 11.29px;
-  top: 10.11px;
+  left: 3.29px;
+  top: 4.11px;
   width: 16.429px;
   height: 16.429px;
   object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle.dark .toggle-icon {
+  transform: rotate(360deg);
 }
 
 .toggle-label {
   position: absolute;
-  left: 36px;
   top: 0;
   width: 44px;
   height: 35px;
@@ -321,6 +361,37 @@ onBeforeUnmount(() => {
   font-weight: 700;
   font-size: 14px;
   color: #fff;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light 在右側、Dark 在左側；未選中的一側淡出並往圓鈕方向退開 */
+.label-light {
+  left: 36px;
+}
+
+.label-dark {
+  left: 9px;
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.theme-toggle.dark .label-light {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.theme-toggle.dark .label-dark {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle::before,
+  .toggle-knob,
+  .toggle-icon,
+  .toggle-label {
+    transition: none;
+  }
 }
 
 .menu-btn {

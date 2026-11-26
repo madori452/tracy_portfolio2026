@@ -85,6 +85,8 @@ function onKey(e, i) {
               :imac="p.card.panel.imac"
               :screen="p.card.panel.screen"
             />
+            <!-- 前端作品圖為重新設計的去識別化畫面 -->
+            <span v-if="p.category === 'frontend'" class="mock-note">{{ t('project.mockupNote') }}</span>
           </RouterLink>
         </article>
       </div>
@@ -237,6 +239,18 @@ function onKey(e, i) {
   height: 102.33%;
 }
 
+/* “此為重新設計去識別化圖片…” 標示在作品圖底部 */
+.mock-note {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(6, 30, 47, 0.6); /* 底色固定為 --c-periwinkle，深淺模式都用深色字 */
+}
+
 .swap-enter-active,
 .swap-leave-active {
   transition: opacity 0.2s ease;
@@ -310,6 +324,10 @@ function onKey(e, i) {
   .row.ai .desc,
   .row.uiux .desc {
     font-size: 16px;
+  }
+  .mock-note {
+    bottom: 10px;
+    font-size: 12px;
   }
 }
 </style>

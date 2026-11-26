@@ -1,14 +1,16 @@
 import { ref, watch } from 'vue'
 
-const theme = ref(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+// 主題直接跟隨系統深淺色模式，不存進 localStorage。
+// 導覽列的切換只影響這次瀏覽；系統模式改變時會即時跟著切換。
+const media = matchMedia('(prefers-color-scheme: dark)')
+const theme = ref(media.matches ? 'dark' : 'light')
+
+media.addEventListener('change', (e) => {
+  theme.value = e.matches ? 'dark' : 'light'
+})
 
 watch(theme, (value) => {
   document.documentElement.dataset.theme = value
-  try {
-    localStorage.setItem('theme', value)
-  } catch {
-    /* storage unavailable — theme still applies for this visit */
-  }
 })
 
 export function useTheme() {

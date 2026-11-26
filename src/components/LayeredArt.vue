@@ -19,6 +19,8 @@ const props = defineProps({
   clip: { type: Boolean, default: false },
   // layers tagged with `theme` render only when it matches
   theme: { type: String, default: null },
+  // 預設 slot 插在第幾個圖層之後（-1 = 不插入），用來把動畫夾在底圖與物件之間
+  slotAfter: { type: Number, default: -1 },
 })
 
 const visible = (l) => !l.theme || l.theme === props.theme
@@ -73,6 +75,7 @@ function layerStyle(l) {
         loading="lazy"
       />
     </div>
+    <slot v-if="i === slotAfter" />
     </template>
   </div>
 </template>

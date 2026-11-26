@@ -473,7 +473,7 @@ watchEffect(() => {
   padding: 32px 0 16px;
 }
 
-/* “此為示意畫面…” under the front-end projects' device mockups */
+/* “此為重新設計去識別化圖片…” under the front-end projects' device mockups */
 .mock-note {
   margin-top: 16px;
   font-size: 14px;

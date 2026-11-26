@@ -54,18 +54,70 @@ onMounted(() => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 
-// Floating code symbols (background animation, ref: codepen.io/Kan3an/pen/qEZzbom).
-// Random start/speed per symbol; negative delays so they're already drifting on load.
-const SYMBOLS = ['{', '}', '[', ']', '(', ')', '<', '>', '/', '*', '=', '+', ';', ':', '&', '|', '%', '$', '#', '@']
-const particles = Array.from({ length: 20 }, () => {
-  const dur = 10 + Math.random() * 10
+// 插圖路面上的流線（參考 Vercel Frontend Cloud）：光束沿底圖 union.svg 的白色路面中心線流動，
+// 在路口以圓角轉彎。座標直接用 union.svg 的座標系（union 在插圖內位於 -639, -354），
+// 插圖可見範圍為 x 639–1426、y 354–987。
+// 路面中心線（由 union.svg 兩側邊線取中點算出）：
+//  主幹道  y = 12 + 0.5345x（左上 → 右下）
+//  右斜道  y = 1285.5 − 0.507x（螢幕後方，右上 → 左下）
+//  左斜道  y = 1079 − 0.507x（Figma 下方）
+//  下方道  (667, 741) → (1518, 1150)（斜率 0.487）
+const FLOW_VIEWBOX = `639 354 ${hero.width} ${hero.height}`
+const J = {
+  mainL: [639, 353.5], // 主幹道左端
+  mainR: [1426, 774.2], // 主幹道右端
+  mainS3: [1024.5, 559.6], // 主幹道 × 左斜道
+  mainS2: [1222.6, 665.5], // 主幹道 × 右斜道
+  s2R: [1426, 562.5], // 右斜道右上端
+  s2C: [878, 840], // 右斜道 × 下方道
+  s3L: [639, 755], // 左斜道左下端（插圖左邊界）
+  s3C: [667, 741], // 左斜道 × 下方道
+  cR: [1183, 987], // 下方道右下端（插圖底邊）
+}
+// 底線：路網每段只畫一次
+const flowBase = [
+  [J.mainL, J.mainR],
+  [J.s2R, J.s2C],
+  [J.mainS3, J.s3L],
+  [J.s3C, J.cR],
+]
+// 光束路徑：沿路網串接，經過路口時轉彎
+const flowRoutes = [
+  [J.mainL, J.mainR],
+  [J.s2R, J.s2C, J.cR],
+  [J.mainL, J.mainS3, J.s3C, J.s2C, J.cR],
+  [J.s3L, J.mainS3, J.mainS2, J.s2R],
+  [J.s2R, J.mainS2, J.mainL],
+  [J.cR, J.s3C, J.mainS3, J.mainS2, J.mainR],
+]
+
+// 折線 → 圓角 path
+function roundPath(pts, r = 14) {
+  let d = `M${pts[0][0]} ${pts[0][1]}`
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [p0, p1, p2] = [pts[i - 1], pts[i], pts[i + 1]]
+    const cut = (from, to) => {
+      const len = Math.hypot(to[0] - from[0], to[1] - from[1])
+      return [from[0] + ((to[0] - from[0]) * r) / len, from[1] + ((to[1] - from[1]) * r) / len]
+    }
+    const [ax, ay] = cut(p1, p0)
+    const [bx, by] = cut(p1, p2)
+    d += ` L${ax} ${ay} Q${p1[0]} ${p1[1]} ${bx} ${by}`
+  }
+  const last = pts[pts.length - 1]
+  return `${d} L${last[0]} ${last[1]}`
+}
+
+const flowLines = flowBase.map((pts) => roundPath(pts))
+const flows = flowRoutes.map((pts, i) => {
+  const dur = 4 + Math.random() * 3
   return {
-    char: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+    d: roundPath(pts),
     style: {
-      left: `${Math.random() * 100}%`,
       animationDuration: `${dur}s`,
       animationDelay: `${-Math.random() * dur}s`,
     },
+    alt: i % 2, // 交錯兩種光束長度
   }
 })
 </script>
@@ -86,9 +138,6 @@ const particles = Array.from({ length: 20 }, () => {
       <!-- moving grid: same spacing / colour as the Figma grid, drifts one cell per loop -->
       <div class="grid"><div class="grid-move" /></div>
 
-      <div class="particles">
-        <span v-for="(p, i) in particles" :key="i" class="particle" :style="p.style">{{ p.char }}</span>
-      </div>
 
       <LayeredArt
         class="art"
@@ -98,8 +147,30 @@ const particles = Array.from({ length: 20 }, () => {
         :height="hero.height"
         :layers="hero.layers"
         :mask="hero.mask"
+        :slot-after="0"
         clip
-      />
+      >
+        <svg class="flow" :viewBox="FLOW_VIEWBOX" fill="none">
+          <defs>
+            <linearGradient id="hero-flow-grad" gradientUnits="userSpaceOnUse" x1="639" y1="354" x2="1426" y2="987">
+              <stop offset="0" stop-color="var(--hero-flow-a)" />
+              <stop offset="1" stop-color="var(--hero-flow-b)" />
+            </linearGradient>
+          </defs>
+          <path v-for="(d, i) in flowLines" :key="`l${i}`" class="flow-line" :d="d" />
+          <g class="flow-beams">
+            <path
+              v-for="(f, i) in flows"
+              :key="`b${i}`"
+              class="flow-beam"
+              :class="{ alt: f.alt }"
+              :d="f.d"
+              pathLength="1"
+              :style="f.style"
+            />
+          </g>
+        </svg>
+      </LayeredArt>
     </div>
 
     <div class="content">
@@ -319,39 +390,52 @@ const particles = Array.from({ length: 20 }, () => {
   }
 }
 
-/* floating code symbols */
-.particles {
+/* 路面上的流線（在 LayeredArt 內，位於 union 路面之上、物件之下；隨插圖一起進場與縮放） */
+.flow {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
 }
 
-.particle {
-  position: absolute;
-  top: 0;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 24px;
-  line-height: 1;
-  color: var(--hero-number);
-  opacity: 0;
-  animation: particle-float 15s ease-in-out infinite;
-  will-change: transform, opacity;
+.flow-line {
+  stroke: var(--hero-flow-line);
+  stroke-width: 1;
 }
 
-/* rise from below the hero to the top, then sink back */
-@keyframes particle-float {
-  0%,
-  100% {
-    transform: translateY(680px) rotate(0deg);
+.flow-beams {
+  filter: drop-shadow(0 0 4px var(--hero-flow-a));
+}
+
+/* pathLength=1：dasharray 0.14 = 光束長度，dashoffset 從 1.14 → 0 沿走線方向流動 */
+.flow-beam {
+  stroke: url(#hero-flow-grad);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 1;
+  stroke-dashoffset: 1.14;
+  animation: flow-beam 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.flow-beam.alt {
+  stroke-dasharray: 0.08 1;
+  stroke-width: 1.2;
+}
+
+@keyframes flow-beam {
+  0% {
+    stroke-dashoffset: 1.14;
     opacity: 0;
   }
-  10%,
-  90% {
-    opacity: 0.12;
+  15% {
+    opacity: 1;
   }
-  50% {
-    transform: translateY(-40px) rotate(180deg);
-    opacity: 0.22;
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
 
@@ -366,8 +450,9 @@ const particles = Array.from({ length: 20 }, () => {
   .grid-move {
     animation: none;
   }
-  .particles {
-    display: none;
+  .flow-beam {
+    animation: none;
+    opacity: 0;
   }
 }
 
