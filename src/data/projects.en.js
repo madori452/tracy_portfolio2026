@@ -257,7 +257,33 @@ export default {
       ],
       solution: {
         heading: 'Writing design thinking into a prompt',
-        threads: { promptLabel: 'Full prompt >' },
+        threads: {
+          promptLabel: 'Full prompt >',
+          prompt: {
+            intro: [
+              'First, share the Notion link with the AI.',
+              'I used Claude (paid plan), then entered the prompt below (translated from the original Traditional Chinese).',
+            ],
+            body: `Using the itinerary data below, build a travel itinerary website (a single HTML file).
+
+Style:
+- Japanese picture-book style, cute and minimal, light backgrounds only
+- Washi-paper white background #FFFCF6, 3px thick ink-grey borders #3E3A39, large rounded corners, flat colours with no gradients
+- Palette: coral pink #F2A497, yamabuki yellow #F6D27A, water blue #A8D3E6, young-bamboo green #B9DAA5
+- Font: Google Fonts "Huninn"
+- Draw the illustrations yourself in SVG, themed on the destination (landmarks, transport, scenery)
+
+Content:
+- Fixed top menu
+- Home illustration + title + departure countdown
+- Flight cards
+- Daily itinerary: date switcher on top, timeline below, colourful small tags for transport, key stops marked "Must-go"
+- A checkable to-do list and accommodation info
+
+Animation: illustrations move gently, a bounce effect when switching dates; respect the "reduce motion" setting.
+Mobile first, Traditional Chinese.`,
+          },
+        },
         steps: [
           {
             title: ['Define the visual style precisely'],

@@ -1,33 +1,33 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { useLocale } from '../../composables/useLocale'
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { useLocale } from "../../composables/useLocale";
 
-const { t } = useLocale()
+const { t } = useLocale();
 
 // Rail dots sit at the Figma y-positions (rail is 812px tall) so they line up with the cards.
 // Pulse ripple ref: madori452.github.io/2022_web (Experience timeline).
-const RAIL_H = 812
-const DRAW_S = 1.6 // seconds for the line to draw top → bottom
+const RAIL_H = 812;
+const DRAW_S = 1.6; // seconds for the line to draw top → bottom
 const dots = [70, 367, 645].map((y) => ({
-  style: { top: `${y}px`, '--dot-delay': `${0.1 + (y / RAIL_H) * DRAW_S}s` },
-}))
+  style: { top: `${y}px`, "--dot-delay": `${0.1 + (y / RAIL_H) * DRAW_S}s` },
+}));
 
 // The rail animates once it scrolls into view
-const rail = ref(null)
-const inView = ref(false)
-let observer
+const rail = ref(null);
+const inView = ref(false);
+let observer;
 onMounted(() => {
   observer = new IntersectionObserver(
     ([e]) => {
-      if (!e.isIntersecting) return
-      inView.value = true
-      observer.disconnect()
+      if (!e.isIntersecting) return;
+      inView.value = true;
+      observer.disconnect();
     },
-    { threshold: 0.15, rootMargin: '0px 0px -60px 0px' },
-  )
-  observer.observe(rail.value)
-})
-onBeforeUnmount(() => observer?.disconnect())
+    { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+  );
+  observer.observe(rail.value);
+});
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <template>
@@ -37,7 +37,12 @@ onBeforeUnmount(() => observer?.disconnect())
       <div class="timeline">
         <div ref="rail" class="rail" :class="{ in: inView }" aria-hidden="true">
           <span class="rail-line" />
-          <span v-for="(dot, i) in dots" :key="i" class="dot" :style="dot.style">
+          <span
+            v-for="(dot, i) in dots"
+            :key="i"
+            class="dot"
+            :style="dot.style"
+          >
             <!-- only the first (current) job pulses -->
             <template v-if="i === 0">
               <span class="ripple" />
@@ -112,9 +117,9 @@ onBeforeUnmount(() => observer?.disconnect())
 /* dots pop in as the line reaches them, then keep pulsing */
 .dot {
   position: absolute;
-  left: 12px;
-  width: 24px;
-  height: 24px;
+  left: 15px;
+  width: 16px;
+  height: 16px;
   margin-top: -12px;
   border-radius: 50%;
   background: var(--c-primary-soft);
@@ -122,7 +127,8 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 .rail.in .dot {
-  animation: dot-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--dot-delay) forwards;
+  animation: dot-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--dot-delay)
+    forwards;
 }
 
 .ripple {
@@ -195,7 +201,10 @@ onBeforeUnmount(() => observer?.disconnect())
   flex-direction: column;
   gap: 0;
   align-self: start;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .card:hover {

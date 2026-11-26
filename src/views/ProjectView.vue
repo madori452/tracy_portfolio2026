@@ -1,7 +1,8 @@
 <script setup>
-import { computed, watchEffect } from 'vue'
+import { computed, ref, watch, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import DeviceMockup from '../components/DeviceMockup.vue'
+import PromptModal from '../components/PromptModal.vue'
 import { getNeighbours, getProject } from '../data/projects'
 import { useTheme } from '../composables/useTheme'
 import { useLocale } from '../composables/useLocale'
@@ -25,6 +26,10 @@ const cover = computed(() =>
 
 // Front-end projects are internal / client systems, so their screens are mockups
 const isMockup = computed(() => project.value?.category === 'frontend')
+
+// 「完整Prompt」modal；換作品頁時關閉
+const promptOpen = ref(false)
+watch(() => props.slug, () => (promptOpen.value = false))
 
 const backLink = computed(() => ({
   name: 'home',
@@ -138,15 +143,21 @@ watchEffect(() => {
           <div class="threads-shot">
             <img :src="page.solution.threads.src" :alt="t('project.threadsAlt')" loading="lazy" />
           </div>
-          <a
+          <button
+            v-if="page.solution.threads.prompt"
+            type="button"
             class="btn-outline prompt-btn"
-            :href="page.solution.threads.promptUrl || undefined"
-            :aria-disabled="!page.solution.threads.promptUrl"
-            target="_blank"
-            rel="noopener"
+            aria-haspopup="dialog"
+            @click="promptOpen = true"
           >
             {{ page.solution.threads.promptLabel }}
-          </a>
+          </button>
+          <PromptModal
+            v-if="page.solution.threads.prompt"
+            :open="promptOpen"
+            :prompt="page.solution.threads.prompt"
+            @close="promptOpen = false"
+          />
         </div>
       </div>
     </section>
@@ -515,10 +526,6 @@ watchEffect(() => {
 .prompt-btn {
   width: 402px;
   max-width: 100%;
-}
-
-.prompt-btn[aria-disabled='true'] {
-  cursor: default;
 }
 
 /* ── Results ─────────────────────────── */

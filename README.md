@@ -23,7 +23,6 @@ npm run build    # 輸出到 dist/
 ## 待補
 
 - 履歷表連結指向 `/resume.pdf`，請把 PDF 放到 `public/resume.pdf`
-- Claude 作品頁「完整Prompt >」按鈕：在 `projects.js` 的 `promptUrl` 填入連結
 
 ## 中英文版
 
