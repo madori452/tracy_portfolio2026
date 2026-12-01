@@ -109,21 +109,35 @@ function roundPath(pts, r = 14) {
 }
 
 const flowLines = flowBase.map((pts) => roundPath(pts))
+// 打字完成後才「通電」：底線先畫出，光束再依序出發（正延遲，從起點開始流）
 const flows = flowRoutes.map((pts, i) => {
   const dur = 4 + Math.random() * 3
   return {
     d: roundPath(pts),
     style: {
       animationDuration: `${dur}s`,
-      animationDelay: `${-Math.random() * dur}s`,
+      animationDelay: `${1.6 + i * 0.45}s`,
     },
     alt: i % 2, // 交錯兩種光束長度
   }
 })
+// 主電流：從左下沿左斜道流進螢幕後方（主幹道 × 左斜道路口），
+// 抵達時螢幕亮起、鍵盤按一下 —— 三者共用 --power-dur / --power-delay 保持同步
+const powerPath = roundPath([J.s3L, J.mainS3])
+
+// 滑出畫面時暫停背景動畫，省 CPU / 電量
+const heroEl = ref(null)
+const offscreen = ref(false)
+let heroObserver
+onMounted(() => {
+  heroObserver = new IntersectionObserver(([e]) => (offscreen.value = !e.isIntersecting))
+  heroObserver.observe(heroEl.value)
+})
+onBeforeUnmount(() => heroObserver?.disconnect())
 </script>
 
 <template>
-  <section class="hero" :class="{ in: appReady, typed: typingDone }" id="top">
+  <section ref="heroEl" class="hero" :class="{ in: appReady, typed: typingDone, paused: offscreen }" id="top">
     <!-- 1440-wide decorative stage, centred -->
     <div class="stage" aria-hidden="true">
       <div class="glow">
@@ -157,19 +171,21 @@ const flows = flowRoutes.map((pts, i) => {
               <stop offset="1" stop-color="var(--hero-flow-b)" />
             </linearGradient>
           </defs>
-          <path v-for="(d, i) in flowLines" :key="`l${i}`" class="flow-line" :d="d" />
+          <path v-for="(d, i) in flowLines" :key="`l${i}`" class="flow-line" :d="d" pathLength="1" />
           <g class="flow-beams">
-            <path
-              v-for="(f, i) in flows"
-              :key="`b${i}`"
-              class="flow-beam"
-              :class="{ alt: f.alt }"
-              :d="f.d"
-              pathLength="1"
-              :style="f.style"
-            />
+            <!-- 每條光束 = 半透明粗線（光暈）+ 細線（核心），取代成本高的 drop-shadow -->
+            <template v-for="(f, i) in flows" :key="`b${i}`">
+              <path class="flow-beam halo" :class="{ alt: f.alt }" :d="f.d" pathLength="1" :style="f.style" />
+              <path class="flow-beam" :class="{ alt: f.alt }" :d="f.d" pathLength="1" :style="f.style" />
+            </template>
+            <path class="flow-power halo" :d="powerPath" pathLength="1" />
+            <path class="flow-power" :d="powerPath" pathLength="1" />
           </g>
         </svg>
+        <template #top>
+          <!-- 主電流抵達時螢幕亮起 -->
+          <span class="screen-glow" />
+        </template>
       </LayeredArt>
     </div>
 
@@ -401,25 +417,44 @@ const flows = flowRoutes.map((pts, i) => {
 .flow-line {
   stroke: var(--hero-flow-line);
   stroke-width: 1;
+  /* 通電前隱藏，打字完成後由起點畫到終點 */
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
 }
 
-.flow-beams {
-  filter: drop-shadow(0 0 4px var(--hero-flow-a));
+.hero.typed .flow-line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
 }
 
 /* pathLength=1：dasharray 0.14 = 光束長度，dashoffset 從 1.14 → 0 沿走線方向流動 */
-.flow-beam {
+.flow-beam,
+.flow-power {
   stroke: url(#hero-flow-grad);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-dasharray: 0.14 1;
   stroke-dashoffset: 1.14;
-  animation: flow-beam 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  opacity: 0;
 }
 
 .flow-beam.alt {
   stroke-dasharray: 0.08 1;
   stroke-width: 1.2;
+}
+
+/* 光暈：同一條光束的粗、半透明版本 */
+.halo {
+  stroke-width: 7;
+  stroke-opacity: 0.2;
+}
+
+.flow-beam.alt.halo {
+  stroke-width: 5;
+}
+
+.hero.typed .flow-beam {
+  animation: flow-beam 5s cubic-bezier(0.45, 0, 0.55, 1) backwards infinite;
 }
 
 @keyframes flow-beam {
@@ -439,6 +474,126 @@ const flows = flowRoutes.map((pts, i) => {
   }
 }
 
+/* ── 主電流 → 螢幕亮起 → 鍵盤按下（共用時間軸） ── */
+.hero {
+  --power-dur: 4.5s;
+  --power-delay: 1.4s;
+}
+
+.flow-power {
+  stroke-width: 2.2;
+  stroke-dasharray: 0.18 1.2;
+  stroke-dashoffset: 1.38;
+}
+
+.flow-power.halo {
+  stroke-width: 9;
+  stroke-opacity: 0.28;
+}
+
+/* 0 → 62%：光束由左下流進螢幕後方（約 32% 開始、41% 完全被螢幕遮住），之後休息到下一輪 */
+.hero.typed .flow-power {
+  animation: flow-power var(--power-dur) linear var(--power-delay) infinite;
+}
+
+@keyframes flow-power {
+  0% {
+    stroke-dashoffset: 1.38;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  62% {
+    stroke-dashoffset: 0.2;
+    opacity: 1;
+  }
+  63%,
+  100% {
+    stroke-dashoffset: 0.2;
+    opacity: 0;
+  }
+}
+
+/* 螢幕位置（插圖座標）：螢幕面約 x 338–514、y 144–348 */
+.screen-glow {
+  position: absolute;
+  left: 340px;
+  top: 150px;
+  width: 172px;
+  height: 196px;
+  border-radius: 50%;
+  /* 螢幕底色接近白色，用半透明色光直接疊上（screen 混合在淺色模式看不出來） */
+  background: radial-gradient(closest-side, var(--hero-flow-b) 0%, rgba(168, 140, 255, 0.6) 55%, transparent 100%);
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero.typed .screen-glow {
+  animation: screen-glow var(--power-dur) ease-out var(--power-delay) infinite;
+}
+
+@keyframes screen-glow {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 0.5;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero.typed :deep(.anim-key) {
+  animation: key-press var(--power-dur) ease-out var(--power-delay) infinite;
+}
+
+@keyframes key-press {
+  0%,
+  40%,
+  52%,
+  100% {
+    transform: none;
+  }
+  44% {
+    transform: translateY(2.5px);
+  }
+}
+
+/* ── 物件漂浮 ── */
+.art :deep(.anim-float-a) {
+  animation: float 3.4s ease-in-out infinite;
+}
+
+.art :deep(.anim-float-b) {
+  --float-x: -4px;
+  animation: float 4.2s ease-in-out -1.5s infinite;
+}
+
+.art :deep(.anim-float-figma) {
+  --float-y: -9px;
+  --float-x: 0px;
+  --float-r: 0deg;
+  animation: float 4.8s ease-in-out -0.8s infinite;
+}
+
+/* 上浮時帶一點橫移與傾斜，比單純上下更有漂浮感 */
+@keyframes float {
+  50% {
+    transform: translate(var(--float-x, 3px), var(--float-y, -16px)) rotate(var(--float-r, 6deg));
+  }
+}
+
+/* 滑出畫面時暫停所有背景動畫 */
+.hero.paused .stage,
+.hero.paused .stage * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero :is(.art, .lead, .cta, .scroll-down) {
     opacity: 1 !important;
@@ -450,9 +605,16 @@ const flows = flowRoutes.map((pts, i) => {
   .grid-move {
     animation: none;
   }
-  .flow-beam {
-    animation: none;
-    opacity: 0;
+  .flow-line {
+    stroke-dashoffset: 0;
+  }
+  .hero .flow-line,
+  .hero .flow-beam,
+  .hero .flow-power,
+  .hero .screen-glow,
+  .art :deep(.layer) {
+    transition: none;
+    animation: none !important;
   }
 }
 

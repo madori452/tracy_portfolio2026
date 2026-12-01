@@ -1,6 +1,6 @@
 <script setup>
-import { computed } from 'vue'
-import { screens } from '../data/projects'
+import { computed } from "vue";
+import { screens } from "../data/projects";
 
 /**
  * iPhone / iMac mockup with a screenshot, built from the Figma device frames.
@@ -10,32 +10,53 @@ import { screens } from '../data/projects'
 const props = defineProps({
   kind: { type: String, required: true }, // 'phone' | 'imac'
   screen: { type: String, required: true }, // key in `screens`
-  imac: { type: String, default: 'framed' }, // 'framed' | 'cover'
-  alt: { type: String, default: '' },
-})
+  imac: { type: String, default: "framed" }, // 'framed' | 'cover'
+  alt: { type: String, default: "" },
+});
 
-const s = computed(() => screens[props.screen])
+const s = computed(() => screens[props.screen]);
+
+// 影片螢幕：預設靜音循環自動播放；使用者偏好減少動態效果時改為手動播放
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Figma frame proportions
 const aspect = computed(() => {
-  if (props.kind === 'phone') return '237.738 / 493'
-  return props.imac === 'cover' ? '453.695 / 368' : '552 / 477'
-})
+  if (props.kind === "phone") return "237.738 / 493";
+  return props.imac === "cover" ? "453.695 / 368" : "552 / 477";
+});
 
 const screenStyle = computed(() => ({
   ...(s.value.box || {}),
   borderRadius: s.value.radius,
   background: s.value.background,
   boxShadow: s.value.shadow,
-}))
+}));
 </script>
 
 <template>
-  <div class="device" :class="[kind, `imac-${imac}`]" :style="{ aspectRatio: aspect }">
+  <div
+    class="device"
+    :class="[kind, `imac-${imac}`]"
+    :style="{ aspectRatio: aspect }"
+  >
     <!-- iPhone -->
     <template v-if="kind === 'phone'">
       <div class="phone-screen">
-        <img :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
+        <video
+          v-if="s.video"
+          class="screen-video"
+          :style="videoStyle"
+          :src="s.video"
+          :poster="s.src"
+          :aria-label="alt"
+          :autoplay="!reducedMotion"
+          :controls="reducedMotion"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        />
+        <img v-else :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
       </div>
       <div class="phone-shell">
         <div class="phone-bleed">
@@ -47,7 +68,21 @@ const screenStyle = computed(() => ({
     <!-- iMac -->
     <template v-else>
       <div class="screen" :class="{ front: s.front }" :style="screenStyle">
-        <img :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
+        <video
+          v-if="s.video"
+          class="screen-video"
+          :style="videoStyle"
+          :src="s.video"
+          :poster="s.src"
+          :aria-label="alt"
+          :autoplay="!reducedMotion"
+          :controls="reducedMotion"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        />
+        <img v-else :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
       </div>
       <div class="imac-frame">
         <img src="/assets/works/imac.png" alt="" loading="lazy" />
@@ -94,6 +129,15 @@ img {
 }
 
 /* ── iMac ─────────────────────────────────────────────── */
+.screen-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .screen {
   position: absolute;
   overflow: hidden;

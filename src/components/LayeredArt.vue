@@ -8,6 +8,7 @@
  *           outside their frame (shadows / blurs).
  *  - mask:  clip this layer with the shared `mask` image.
  *  - cover: object-fit cover (bitmaps).
+ *  - anim:  額外加在圖層上的 class（由使用端以 :deep() 定義動畫）
  */
 const props = defineProps({
   base: { type: String, required: true },
@@ -62,7 +63,7 @@ function layerStyle(l) {
       class="layer blur"
       :style="{ ...layerStyle(l), background: l.blur }"
     />
-    <div v-else-if="!l.blur && visible(l)" class="layer" :style="layerStyle(l)">
+    <div v-else-if="!l.blur && visible(l)" class="layer" :class="l.anim" :style="layerStyle(l)">
       <div v-if="l.inset" class="bleed" :style="{ inset: l.inset }">
         <img class="fill" :src="`${base}/${l.src}`" alt="" loading="lazy" />
       </div>
@@ -77,6 +78,8 @@ function layerStyle(l) {
     </div>
     <slot v-if="i === slotAfter" />
     </template>
+    <!-- 疊在所有圖層之上的內容 -->
+    <slot name="top" />
   </div>
 </template>
 

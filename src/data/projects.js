@@ -9,12 +9,13 @@ import en, { categoryLabels } from "./projects.en.js";
 export const screens = {
   fleetApp: {
     src: "/assets/works/fleet-app-screen.png",
+    video: "/assets/works/fleet-app-screen-video.mp4",
     img: { width: "100%", height: "112.9%", top: "-5.26%", left: "0" },
   },
+  // 錄影（1924×1072，與螢幕框比例相同，直接填滿）
   fleetMap: {
-    src: "/assets/works/fleet-map-screen.png",
+    video: "/assets/works/fleet-map-screen-video.mp4",
     box: { left: "6.35%", top: "9.76%", width: "87.29%", height: "56.2%" },
-    img: { width: "151.88%", height: "115.62%", top: "-0.04%", left: "0" },
     front: true,
     shadow: "3px 4px 10.1px 0 #d6ceb3",
   },
@@ -69,8 +70,8 @@ export const projects = [
         ["UI 設計", "Figma"],
       ],
       overview: [
-        "這是企業內部使用、已上線的車隊即時監控平台，提供車輛位置追蹤、狀態監控與行為視覺化分析，",
-        "協助管理人員即時掌握車隊運行狀況。",
+        "這是企業內部使用、已上線的車隊即時監控平台，提供車輛位置追蹤、狀態監控",
+        "與行為視覺化分析，協助管理人員即時掌握車隊運行狀況。",
         "我全程負責從 UI 設計到前端開發的完整流程。",
       ],
       solution: {

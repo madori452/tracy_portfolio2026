@@ -29,11 +29,11 @@ export const hero = {
     { src: 'front2.svg', x: 421.3, y: 430.11, w: 142.966, h: 89.93, mask: true },
     { src: 'right1.svg', x: 347.51, y: 426.65, w: 74.942, h: 62.259, mask: true },
     ...heroKeys.slice(0, 4),
-    { src: 'key-accent.svg', x: 496.24, y: 486.21, w: 31.462, h: 25.098, inset: KEY, mask: true },
+    { src: 'key-accent.svg', x: 496.24, y: 486.21, w: 31.462, h: 25.098, inset: KEY, mask: true, anim: 'anim-key' },
     ...heroKeys.slice(4, 10),
     { src: 'key-space.svg', x: 408.62, y: 486.21, w: 55.342, h: 36.894, mask: true },
     ...heroKeys.slice(10),
-    { src: 'g2926.svg', x: -38, y: 197, w: 283.142, h: 346.921, inset: '0 -1.41% -0.73% -0.38%' },
+    { src: 'g2926.svg', x: -38, y: 197, w: 283.142, h: 346.921, inset: '0 -1.41% -0.73% -0.38%', anim: 'anim-float-figma' },
     // soft blur patches hiding the edges of the union background
     { blur: '#f0f0f1', theme: 'light', x: -39, y: -15, w: 136, h: 56 },
     { blur: '#eeeaf1', theme: 'light', x: -64, y: 362, w: 108, h: 56 },
@@ -43,8 +43,8 @@ export const hero = {
     { blur: '#19103e', theme: 'dark', x: 720, y: 187, w: 84, h: 39 },
     { blur: '#19103e', theme: 'dark', x: 716, y: 406, w: 84, h: 39 },
     // Figma reports this group as 346×262, but its visible children span 52.48×39.98 at (594.46, 263)
-    { src: 'g37204.svg', x: 594.46, y: 263, w: 52.477, h: 39.981, inset: '0 -8.75% -11.48% -2.03%' },
-    { src: 'g37241.svg', x: 219, y: 201, w: 52.477, h: 39.981, inset: '0 -8.75% -11.48% -2.03%' },
+    { src: 'g37204.svg', x: 594.46, y: 263, w: 52.477, h: 39.981, inset: '0 -8.75% -11.48% -2.03%', anim: 'anim-float-a' },
+    { src: 'g37241.svg', x: 219, y: 201, w: 52.477, h: 39.981, inset: '0 -8.75% -11.48% -2.03%', anim: 'anim-float-b' },
   ],
 }
 
