@@ -37,9 +37,9 @@ const backLink = computed(() => ({
   query: { tab: project.value.category },
 }))
 
+// 網頁標題固定為 index.html 的「Tracy's Portfolio」，作品頁不另外改
 watchEffect(() => {
   if (!project.value) router.replace({ name: 'home' })
-  else document.title = `${page.value.title.join(locale.value === 'en' ? ' ' : '')} | Tracy`
 })
 </script>
 
