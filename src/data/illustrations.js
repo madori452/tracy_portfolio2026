@@ -10,7 +10,7 @@ const heroKeys = [
   [385.23, 453.48], [406.31, 464.3], [365.63, 465.01], [385.56, 475.83],
   [429.37, 474.68], [452.43, 486.21], [474.34, 496.58], [452.43, 508.11],
   [518.15, 497.74], [496.24, 508.11], [474.34, 519.64],
-].map(([x, y]) => ({ src: 'key.svg', x, y, w: 31.462, h: 25.098, inset: KEY, mask: true }))
+].map(([x, y]) => ({ src: 'key.svg', x, y, w: 31.462, h: 25.098, inset: KEY, mask: true, anim: 'anim-type-key' }))
 
 export const hero = {
   width: 787,
@@ -31,7 +31,7 @@ export const hero = {
     ...heroKeys.slice(0, 4),
     { src: 'key-accent.svg', x: 496.24, y: 486.21, w: 31.462, h: 25.098, inset: KEY, mask: true, anim: 'anim-key' },
     ...heroKeys.slice(4, 10),
-    { src: 'key-space.svg', x: 408.62, y: 486.21, w: 55.342, h: 36.894, mask: true },
+    { src: 'key-space.svg', x: 408.62, y: 486.21, w: 55.342, h: 36.894, mask: true, anim: 'anim-type-key' },
     ...heroKeys.slice(10),
     { src: 'g2926.svg', x: -38, y: 197, w: 283.142, h: 346.921, inset: '0 -1.41% -0.73% -0.38%', anim: 'anim-float-figma' },
     // soft blur patches hiding the edges of the union background

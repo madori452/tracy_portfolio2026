@@ -32,6 +32,26 @@ const cursorLine = computed(() => {
   return 0
 })
 
+// 最新打出的字所在的行（用來讓該字「彈」進來）
+const newCharLine = computed(() => {
+  if (!typed.value || typingDone.value) return -1
+  let n = typed.value
+  for (let i = 0; i < titleLines.length; i++) {
+    if (n <= titleLines[i].length) return i
+    n -= titleLines[i].length
+  }
+  return -1
+})
+
+// 每打一個字，插圖鍵盤隨機按下一顆鍵
+function pressKey() {
+  const keys = heroEl.value?.querySelectorAll('.anim-type-key')
+  if (!keys?.length) return
+  const key = keys[Math.floor(Math.random() * keys.length)]
+  key.classList.add('key-down')
+  setTimeout(() => key.classList.remove('key-down'), 110)
+}
+
 function startTyping() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     typed.value = total
@@ -39,13 +59,74 @@ function startTyping() {
   }
   const tick = () => {
     typed.value++
+    pressKey()
     if (typed.value >= total) return
     // brief pause at the end of each line
     const atLineEnd = titleLines.some((_, i) => typed.value === titleLines.slice(0, i + 1).join('').length)
-    timer = setTimeout(tick, atLineEnd ? 250 : 40 + Math.random() * 30)
+    timer = setTimeout(tick, atLineEnd ? 420 : 70 + Math.random() * 50)
   }
-  timer = setTimeout(tick, 300)
+  timer = setTimeout(tick, 400)
 }
+
+// 螢幕上的程式編輯器：程式碼行數隨打字進度長出來（寬度單位：螢幕座標 px）
+const CODE = [
+  { indent: 0, w: 70 },
+  { indent: 10, w: 96 },
+  { indent: 20, w: 60 },
+  { indent: 20, w: 84 },
+  { indent: 10, w: 42 },
+  { indent: 10, w: 110 },
+  { indent: 20, w: 72 },
+  { indent: 0, w: 30 },
+]
+// 螢幕狀態：code = 打程式中、ok = Build OK、off = 淡出露出設計畫面
+// 標題打字時進度跟著標題走；打完後由 runScreenLoop() 輪迴播放
+const screenP = ref(0)
+const screenState = ref('code')
+let screenTimer = null
+watch(typed, (n) => {
+  if (n < total) screenP.value = n / total
+  else {
+    screenP.value = 1
+    screenState.value = 'ok'
+    // 減少動態效果時不輪迴（螢幕編輯器也不顯示）
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) screenTimer = setTimeout(runScreenLoop, 1800)
+  }
+})
+
+const wait = (ms) => new Promise((r) => (screenTimer = setTimeout(r, ms)))
+let looping = true
+async function runScreenLoop() {
+  while (looping) {
+    screenState.value = 'off' // 淡出，露出設計畫面
+    await wait(3000)
+    if (!looping) return
+    screenP.value = 0 // 在隱藏狀態下先清空，淡入時不會看到程式碼縮回去
+    await wait(200)
+    screenState.value = 'code'
+    await wait(500)
+    // 程式碼一跳一跳地打出來（約 2.6 秒）
+    while (looping && screenP.value < 1) {
+      screenP.value = Math.min(1, screenP.value + 0.02 + Math.random() * 0.035)
+      await wait(60 + Math.random() * 40)
+    }
+    if (!looping) return
+    screenState.value = 'ok'
+    await wait(1800)
+  }
+}
+onBeforeUnmount(() => {
+  looping = false
+  clearTimeout(screenTimer)
+})
+
+const codeLines = computed(() => {
+  const r = screenP.value
+  return CODE.map((l, i) => {
+    const f = Math.min(1, Math.max(0, r * CODE.length - i))
+    return { style: { marginLeft: `${l.indent}px`, width: `${l.w * f}px` }, on: f > 0 && f < 1 }
+  })
+})
 
 // Wait for the loading screen to clear (immediate when coming back from another page)
 onMounted(() => {
@@ -183,8 +264,23 @@ onBeforeUnmount(() => heroObserver?.disconnect())
           </g>
         </svg>
         <template #top>
-          <!-- 主電流抵達時螢幕亮起 -->
+          <!-- 程式編輯器（貼合螢幕斜面）：打程式 → Build OK → 淡出露出設計畫面，輪迴播放 -->
+          <div class="screen-ui" :class="screenState">
+            <div class="sui-bar"><i /><i /><i /></div>
+            <div class="sui-code">
+              <span
+                v-for="(l, i) in codeLines"
+                :key="i"
+                class="sui-line"
+                :class="[`c${i % 4}`, { on: l.on }]"
+                :style="l.style"
+              />
+            </div>
+            <span class="sui-ok">✓ Build OK</span>
+          </div>
+          <!-- 主電流抵達時螢幕亮起，游標處出現點擊波紋 -->
           <span class="screen-glow" />
+          <span class="screen-click" />
         </template>
       </LayeredArt>
     </div>
@@ -192,7 +288,10 @@ onBeforeUnmount(() => heroObserver?.disconnect())
     <div class="content">
       <h1 class="title" :aria-label="titleLines.join(' ')">
         <span v-for="(line, i) in titleLines" :key="i" class="type-line" aria-hidden="true">
-          {{ line.slice(0, shown(i)) }}<span v-if="cursorLine === i" class="cursor" :class="{ done: typingDone }" /><span class="untyped">{{ line.slice(shown(i)) }}</span>
+          <template v-if="newCharLine === i"
+            >{{ line.slice(0, shown(i) - 1) }}<span :key="typed" class="new-char">{{ line[shown(i) - 1] }}</span></template
+          ><template v-else>{{ line.slice(0, shown(i)) }}</template
+          ><span v-if="cursorLine === i" class="cursor" :class="{ done: typingDone }" /><span class="untyped">{{ line.slice(shown(i)) }}</span>
         </span>
       </h1>
       <!-- English is much longer: .lead-en narrows it and breaks after “&” (each item stays whole) -->
@@ -362,6 +461,30 @@ onBeforeUnmount(() => heroObserver?.disconnect())
   border-radius: 2px;
   background: var(--hero-number);
   text-shadow: none;
+}
+
+/* 打字中：游標帶光暈 */
+.cursor:not(.done) {
+  box-shadow: 0 0 10px var(--hero-number);
+}
+
+/* 新打出的字從上方帶模糊、用主色彈進來 */
+.new-char {
+  display: inline-block;
+  white-space: pre;
+  animation: char-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes char-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35em) scale(1.4);
+    color: var(--hero-number);
+    filter: blur(3px);
+  }
+  60% {
+    color: var(--hero-number);
+  }
 }
 
 /* blink only once typing has finished (solid while typing reads better) */
@@ -564,6 +687,149 @@ onBeforeUnmount(() => heroObserver?.disconnect())
   }
 }
 
+/* ── 螢幕上的程式編輯器 ──
+   螢幕面（插圖座標）：左上 (338.9, 228.2)、右上 (513.9, 146.4)、左下 (338.9, 348.4)
+   = 175×120 的矩形以左上為原點 skewY(-25.04°) */
+.screen-ui {
+  position: absolute;
+  left: 338.9px;
+  top: 228.2px;
+  width: 175px;
+  height: 120px;
+  padding: 8px 12px;
+  background: #e0e1ef;
+  transform-origin: 0 0;
+  transform: skewY(-25.04deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero.in .screen-ui {
+  opacity: 1;
+}
+
+/* 輪迴中的淡出段：露出原本的設計畫面 */
+.hero.in .screen-ui.off {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.sui-bar {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 9px;
+}
+
+.sui-bar i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2a0a0;
+}
+
+.sui-bar i:nth-child(2) {
+  background: #f3d27a;
+}
+
+.sui-bar i:nth-child(3) {
+  background: #9fd5a0;
+}
+
+.sui-code {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sui-line {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  transition: width 0.12s linear;
+}
+
+.sui-line.c0 {
+  background: #8a6cff;
+}
+.sui-line.c1 {
+  background: #6ab8f0;
+}
+.sui-line.c2 {
+  background: #c98ad8;
+}
+.sui-line.c3 {
+  background: #9aa3c4;
+}
+
+/* 正在輸入的那一行，尾端有閃爍游標 */
+.sui-line.on {
+  box-shadow: 3px 0 0 -1px #3e3a5c;
+}
+
+.sui-ok {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: #3fae6a;
+  color: #fff;
+  font: 700 9px/1.4 var(--font-en);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.screen-ui.ok .sui-ok {
+  opacity: 1;
+  transform: none;
+}
+
+/* 打字時鍵盤按鍵被按下 */
+.art :deep(.anim-type-key) {
+  transition: transform 0.08s ease-out;
+}
+
+.art :deep(.anim-type-key.key-down) {
+  transform: translateY(2.5px);
+}
+
+/* 主電流抵達：螢幕游標處的點擊波紋（貼合螢幕斜面） */
+.screen-click {
+  position: absolute;
+  left: 444.5px; /* 螢幕上游標箭頭尖端（g2898 內 144, 143） */
+  top: 255.6px;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 2px solid var(--hero-flow-a);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: skewY(-25.04deg) scale(0.2);
+}
+
+.hero.typed .screen-click {
+  animation: screen-click var(--power-dur) ease-out var(--power-delay) infinite;
+}
+
+@keyframes screen-click {
+  0%,
+  42% {
+    opacity: 0;
+    transform: skewY(-25.04deg) scale(0.2);
+  }
+  45% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: skewY(-25.04deg) scale(1.8);
+  }
+}
+
 /* ── 物件漂浮 ── */
 .art :deep(.anim-float-a) {
   animation: float 3.4s ease-in-out infinite;
@@ -608,10 +874,15 @@ onBeforeUnmount(() => heroObserver?.disconnect())
   .flow-line {
     stroke-dashoffset: 0;
   }
+  .screen-ui {
+    display: none;
+  }
   .hero .flow-line,
   .hero .flow-beam,
   .hero .flow-power,
   .hero .screen-glow,
+  .hero .screen-click,
+  .new-char,
   .art :deep(.layer) {
     transition: none;
     animation: none !important;
