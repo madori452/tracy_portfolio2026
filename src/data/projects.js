@@ -20,7 +20,9 @@ export const screens = {
     shadow: "3px 4px 10.1px 0 #d6ceb3",
   },
   fleet2: {
-    src: "/assets/works/fleet2-screen.png",
+    src: "/assets/works/fleet2-screen.png", // 影片載入前的封面
+    video: "/assets/works/fleet02-map-screen-video.mp4", // 1924×1072，與螢幕框比例接近
+
     box: { left: "5.62%", top: "9.22%", width: "89.31%", height: "58.14%" },
     img: { width: "100%", height: "100.11%", top: "-0.06%", left: "0" },
     radius: "8px",
@@ -85,7 +87,7 @@ export const projects = [
           },
           {
             title: ["即時影像 - 四分割畫面與通道切換，掌握車輛現況"],
-            body: "提供四分割畫面，可同時查看多個影像，並能切換不同通道（CH），讓管理人員快速確認車輛當下的狀況。",
+            body: "提供四分割畫面，可同時查看多個影像，並能切換不同頻道（CH），讓管理人員快速確認車輛當下的狀況。",
           },
           {
             title: ["視覺化圖表與報表 - 把車輛資料轉成一看就懂的圖表"],

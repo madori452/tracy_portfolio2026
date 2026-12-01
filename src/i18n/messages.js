@@ -61,6 +61,7 @@ export default {
           subtitle: "介面與地圖應用",
           items: [
             "HTML5、CSS、SCSS",
+            "SVG 動畫",
             "Bootstrap、Tailwind CSS",
             "OpenLayers、KW Map",
             "ECharts、Chart.js",
@@ -193,6 +194,7 @@ export default {
           subtitle: "Interfaces & maps",
           items: [
             "HTML5, CSS, SCSS",
+            "SVG Animation",
             "Bootstrap, Tailwind CSS",
             "OpenLayers, KW Map",
             "ECharts, Chart.js",
