@@ -26,11 +26,12 @@ export default {
       cta: "更多關於我",
     },
     about: {
+      // **…** 之間的文字以主色強調
       bio: [
         [
           "HI，我是董翠峰，Tracy。",
           "是一位想要創造出好看又好用產品的前端工程師，",
-          "擁有 3 年以上 UI/UX 設計與 3 年以上前端開發經驗，",
+          "擁有 **3 年以上 UI/UX 設計與 3 年以上前端開發經驗**，",
           "曾規劃並設計 10 個以上的 B2C 網站。",
         ],
         [
@@ -39,7 +40,7 @@ export default {
           "目前已參與 2 個 B2B 大型線上產品，以及為維護優化現有平台。",
         ],
         [
-          "同時，我也持續學習 AI 工具（Claude、Copilot），",
+          "同時，我也持續學習 **AI 工具（Claude、Copilot）**，",
           "在提升開發效率的同時，",
           "打造更乾淨、好維護的程式碼架構。",
         ],
@@ -115,15 +116,16 @@ export default {
         ],
       },
     ],
+    // **…** 之間的文字以主色強調
     future: [
       [
         "面對 AI 技術快速發展的時代，我認為前端工程師的價值不僅在於撰寫程式碼，",
-        "更在於理解需求、有效溝通、分析問題，並提出合適的技術解決方案。",
+        "更在於**理解需求、有效溝通、分析問題，並提出合適的技術解決方案**。",
       ],
       [
         "未來期望持續精進前端開發技術與系統架構能力，培養跨部門協作與溝通能力，",
         "善用 AI 工具提升開發效率，同時兼顧程式碼品質、使用者體驗與系統效能，",
-        "成為能獨立解決問題持續為產品創造價值的前端工程師。",
+        "**成為能獨立解決問題持續為產品創造價值的前端工程師**。",
       ],
     ],
     works: {
@@ -168,13 +170,13 @@ export default {
     about: {
       bio: [
         [
-          "Hi, I'm Tracy — a front-end engineer who loves building products that look good and work well. I have 3+ years of UI/UX design experience and 3+ years of front-end development, and I've planned and designed more than 10 B2C websites.",
+          "Hi, I'm Tracy — a front-end engineer who loves building products that look good and work well. I have **3+ years of UI/UX design experience and 3+ years of front-end development**, and I've planned and designed more than 10 B2C websites.",
         ],
         [
           "While working as a designer, I found front-end development fascinating, so I kept learning and became a front-end engineer. I have since worked on 2 large-scale B2B products in production, as well as maintaining and optimizing an existing platform.",
         ],
         [
-          "I also keep learning AI tools (Claude, Copilot) to work more efficiently while building cleaner, more maintainable code.",
+          "I also keep learning **AI tools (Claude, Copilot)** to work more efficiently while building cleaner, more maintainable code.",
         ],
       ],
       photoAlt: "Photo of Tracy",
@@ -251,10 +253,10 @@ export default {
     ],
     future: [
       [
-        "As AI evolves rapidly, I believe a front-end engineer’s value goes beyond writing code — it lies in understanding requirements, communicating clearly, analysing problems and proposing the right technical solutions.",
+        "As AI evolves rapidly, I believe a front-end engineer’s value goes beyond writing code — it lies in **understanding requirements, communicating clearly, analysing problems and proposing the right technical solutions**.",
       ],
       [
-        "Going forward, I want to keep sharpening my front-end and system architecture skills, grow my cross-team collaboration and communication, and use AI tools to work faster while balancing code quality, user experience and performance — becoming a front-end engineer who solves problems independently and keeps creating value for the product.",
+        "Going forward, I want to keep sharpening my front-end and system architecture skills, grow my cross-team collaboration and communication, and use AI tools to work faster while balancing code quality, user experience and performance — **becoming a front-end engineer who solves problems independently and keeps creating value for the product**.",
       ],
     ],
     works: {

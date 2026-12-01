@@ -1,6 +1,7 @@
 <script setup>
 import BlurBlobs from '../BlurBlobs.vue'
 import { useLocale } from '../../composables/useLocale'
+import { emphasisParts as parts } from '../../utils/emphasis'
 
 const { t } = useLocale()
 </script>
@@ -15,7 +16,12 @@ const { t } = useLocale()
       <h2 v-reveal="'down'" class="section-title">About Future</h2>
       <div v-reveal="{ delay: 0.1 }" class="text">
         <p v-for="(para, i) in t('future')" :key="i">
-          <template v-for="(line, j) in para" :key="j"><br v-if="j" />{{ line }}</template>
+          <template v-for="(line, j) in para" :key="j"
+            ><br v-if="j" /><template v-for="(p, k) in parts(line)" :key="k"
+              ><strong v-if="p.em" class="em">{{ p.text }}</strong
+              ><template v-else>{{ p.text }}</template></template
+            ></template
+          >
         </p>
       </div>
     </div>

@@ -3,6 +3,7 @@ import BlurBlobs from '../BlurBlobs.vue'
 import { computed } from 'vue'
 import LayeredArt from '../LayeredArt.vue'
 import { useLocale } from '../../composables/useLocale'
+import { emphasisParts as parts } from '../../utils/emphasis'
 import { skillFrontEnd, skillGis, skillKeyboard, skillAi } from '../../data/illustrations'
 
 const { t } = useLocale()
@@ -30,7 +31,12 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
       <div class="intro">
         <div v-reveal class="bio">
           <p v-for="(para, i) in t('about.bio')" :key="i">
-            <template v-for="(line, j) in para" :key="j"><br v-if="j" />{{ line }}</template>
+            <template v-for="(line, j) in para" :key="j"
+              ><br v-if="j" /><template v-for="(p, k) in parts(line)" :key="k"
+                ><strong v-if="p.em" class="em">{{ p.text }}</strong
+                ><template v-else>{{ p.text }}</template></template
+              ></template
+            >
           </p>
         </div>
         <div v-reveal="{ from: 'scale', delay: 0.15 }" class="pic">

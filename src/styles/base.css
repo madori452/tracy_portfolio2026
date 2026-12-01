@@ -132,6 +132,12 @@ h3 {
   color: var(--c-accent);
 }
 
+/* 文案中 **…** 標記的強調文字（見 src/utils/emphasis.js） */
+.em {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
 .btn-outline {
   display: inline-flex;
   align-items: center;
