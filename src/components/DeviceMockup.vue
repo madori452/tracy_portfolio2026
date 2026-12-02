@@ -60,7 +60,7 @@ const screenStyle = computed(() => ({
       </div>
       <div class="phone-shell">
         <div class="phone-bleed">
-          <img src="/assets/works/iphone.png" alt="" loading="lazy" />
+          <img :src="'assets/works/iphone.png'" alt="" loading="lazy" />
         </div>
       </div>
     </template>
@@ -85,7 +85,7 @@ const screenStyle = computed(() => ({
         <img v-else :src="s.src" :style="s.img" :alt="alt" loading="lazy" />
       </div>
       <div class="imac-frame">
-        <img src="/assets/works/imac.png" alt="" loading="lazy" />
+        <img :src="'assets/works/imac.png'" alt="" loading="lazy" />
       </div>
     </template>
   </div>

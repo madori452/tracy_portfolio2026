@@ -22,7 +22,7 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
   <section class="about" id="about">
     <BlurBlobs />
     <div class="glow" aria-hidden="true">
-      <div class="glow-rot"><img src="/assets/about/glow.png" alt="" /></div>
+      <div class="glow-rot"><img :src="'assets/about/glow.png'" alt="" /></div>
     </div>
 
     <div class="container inner">
@@ -41,7 +41,7 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
         </div>
         <div v-reveal="{ from: 'scale', delay: 0.15 }" class="pic">
           <div class="photo">
-            <img src="/assets/about/photo.png" :alt="t('about.photoAlt')" />
+            <img :src="'assets/about/photo.png'" :alt="t('about.photoAlt')" />
             <span class="photo-tint" />
           </div>
         </div>
@@ -64,7 +64,7 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
             </ul>
             <LayeredArt
               class="card-art"
-              base="/assets/about"
+              base="assets/about"
               :width="s.art.width"
               :height="s.art.height"
               :layers="s.art.layers"

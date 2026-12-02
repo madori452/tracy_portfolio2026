@@ -12,7 +12,7 @@ const route = useRoute();
 const router = useRouter();
 const menuOpen = ref(false);
 
-const art = computed(() => `/assets/hero-${theme.value}`);
+const art = computed(() => `assets/hero-${theme.value}`);
 
 // 履歷表依目前語言連到中文或英文版 PDF
 const links = computed(() => [

@@ -20,8 +20,8 @@ const lines = (v) => (Array.isArray(v) ? v : [v])
 
 const cover = computed(() =>
   theme.value === 'dark'
-    ? `/assets/projects/cover-${page.value.cover}-dark.png`
-    : `/assets/projects/cover-${page.value.cover}.png`,
+    ? `assets/projects/cover-${page.value.cover}-dark.png`
+    : `assets/projects/cover-${page.value.cover}.png`,
 )
 
 // Front-end projects are internal / client systems, so their screens are mockups
@@ -51,7 +51,7 @@ watchEffect(() => {
       <img v-reveal="{ from: 'fade', duration: 1.2 }" class="intro-cover" :src="cover" alt="" />
       <div class="intro-inner">
         <RouterLink v-reveal="'fade'" :to="backLink" class="back">
-          <img :src="`/assets/projects/arrow-left${theme === 'dark' ? '-dark' : ''}.svg`" alt="" />
+          <img :src="`assets/projects/arrow-left${theme === 'dark' ? '-dark' : ''}.svg`" alt="" />
           {{ t('project.back') }}
         </RouterLink>
         <h1 v-reveal class="title">

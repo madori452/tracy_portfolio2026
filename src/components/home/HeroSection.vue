@@ -8,7 +8,7 @@ import { appReady } from '../../composables/useAppReady'
 
 const { theme } = useTheme()
 const { t, isEn } = useLocale()
-const base = computed(() => `/assets/hero-${theme.value}`)
+const base = computed(() => `assets/hero-${theme.value}`)
 
 // Typewriter title. Untyped characters stay in the layout (hidden) so nothing shifts.
 const titleLines = ['Hi, I am Tracy,', 'FrontEnd Engineer']

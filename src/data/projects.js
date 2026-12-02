@@ -8,33 +8,33 @@ import en, { categoryLabels } from "./projects.en.js";
 
 export const screens = {
   fleetApp: {
-    src: "/assets/works/fleet-app-screen.png",
-    video: "/assets/works/fleet-app-screen-video.mp4",
+    src: "assets/works/fleet-app-screen.png",
+    video: "assets/works/fleet-app-screen-video.mp4",
     img: { width: "100%", height: "112.9%", top: "-5.26%", left: "0" },
   },
   // 錄影（1924×1072，與螢幕框比例相同，直接填滿）
   fleetMap: {
-    video: "/assets/works/fleet-map-screen-video.mp4",
+    video: "assets/works/fleet-map-screen-video.mp4",
     box: { left: "6.35%", top: "9.76%", width: "87.29%", height: "56.2%" },
     front: true,
     shadow: "3px 4px 10.1px 0 #d6ceb3",
   },
   fleet2: {
-    src: "/assets/works/fleet2-screen.png", // 影片載入前的封面
-    video: "/assets/works/fleet02-map-screen-video.mp4", // 1924×1072，與螢幕框比例接近
+    src: "assets/works/fleet2-screen.png", // 影片載入前的封面
+    video: "assets/works/fleet02-map-screen-video.mp4", // 1924×1072，與螢幕框比例接近
 
     box: { left: "5.62%", top: "9.22%", width: "89.31%", height: "58.14%" },
     img: { width: "100%", height: "100.11%", top: "-0.06%", left: "0" },
     radius: "8px",
   },
   presto: {
-    src: "/assets/projects/presto-screen.png",
+    src: "assets/projects/presto-screen.png",
     box: { left: "3.6%", top: "4.12%", width: "92.71%", height: "71.29%" },
     img: { width: "104.1%", height: "83.76%", top: "7.99%", left: "-2.03%" },
     background: "#fff",
   },
   omnia: {
-    src: "/assets/projects/omnia-screen.png",
+    src: "assets/projects/omnia-screen.png",
     box: { left: "0", top: "4.08%", width: "100.07%", height: "69.02%" },
     img: { width: "106.61%", height: "100%", top: "0", left: "-3.3%" },
   },
@@ -339,7 +339,7 @@ export const projects = [
       panel: {
         bg: "transparent",
         device: "image",
-        src: "/assets/works/claude-threads.png",
+        src: "assets/works/claude-threads.png",
       },
     },
     page: {
@@ -360,7 +360,7 @@ export const projects = [
         layout: "grid",
         numberAbove: true,
         threads: {
-          src: "/assets/projects/threads.png",
+          src: "assets/projects/threads.png",
           promptLabel: "完整Prompt >",
           // 點「完整Prompt」後在 modal 顯示
           prompt: {

@@ -10,7 +10,7 @@ const { t } = useLocale()
   <section class="future" id="future">
     <BlurBlobs />
     <div class="glow" aria-hidden="true">
-      <div class="glow-rot"><img src="/assets/about/future-glow.png" alt="" /></div>
+      <div class="glow-rot"><img :src="'assets/about/future-glow.png'" alt="" /></div>
     </div>
     <div class="container inner">
       <h2 v-reveal="'down'" class="section-title">About Future</h2>
