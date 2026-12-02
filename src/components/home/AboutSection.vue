@@ -1,21 +1,28 @@
 <script setup>
-import BlurBlobs from '../BlurBlobs.vue'
-import { computed } from 'vue'
-import LayeredArt from '../LayeredArt.vue'
-import { useLocale } from '../../composables/useLocale'
-import { emphasisParts as parts } from '../../utils/emphasis'
-import { skillFrontEnd, skillGis, skillKeyboard, skillAi } from '../../data/illustrations'
+import BlurBlobs from "../BlurBlobs.vue";
+import { computed } from "vue";
+import LayeredArt from "../LayeredArt.vue";
+import { useLocale } from "../../composables/useLocale";
+import { emphasisParts as parts } from "../../utils/emphasis";
+import {
+  skillFrontEnd,
+  skillGis,
+  skillKeyboard,
+  skillAi,
+} from "../../data/illustrations";
 
-const { t } = useLocale()
+const { t } = useLocale();
 
 // Card titles and art are shared; subtitle / items come from the locale messages
 const cards = [
-  { title: 'FrontEnd', art: skillFrontEnd },
-  { title: 'Web UI & GIS', art: skillGis },
-  { title: 'Engineering & Tools', art: skillKeyboard },
-  { title: 'AI & Design Workflow', art: skillAi, tight: true },
-]
-const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[i] })))
+  { title: "FrontEnd", art: skillFrontEnd },
+  { title: "Web UI & GIS", art: skillGis },
+  { title: "Engineering & Tools", art: skillKeyboard },
+  { title: "AI & Design Workflow", art: skillAi, tight: true },
+];
+const skills = computed(() =>
+  cards.map((c, i) => ({ ...c, ...t("about.skills")[i] })),
+);
 </script>
 
 <template>
@@ -26,7 +33,7 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
     </div>
 
     <div class="container inner">
-      <h2 v-reveal="'down'" class="section-title">About Me</h2>
+      <h2 v-reveal="'down'" class="section-title">About Me Tracy</h2>
 
       <div class="intro">
         <div v-reveal class="bio">
@@ -184,7 +191,9 @@ const skills = computed(() => cards.map((c, i) => ({ ...c, ...t('about.skills')[
   display: flex;
   flex-direction: column;
   gap: 20px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .card:hover {
