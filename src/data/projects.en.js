@@ -24,7 +24,7 @@ export default {
       subtitle: "(System development)",
       tech: [
         ["Framework", "Angular 20, TypeScript"],
-        ["Charts", "ECharts.js"],
+        ["Charts", "ECharts"],
         ["Maps", "OpenLayers"],
         ["UI design", "Figma"],
       ],
@@ -46,7 +46,7 @@ export default {
           },
           {
             title: ["Charts & reports — vehicle data at a glance"],
-            body: "Using ECharts.js, vehicle status and behaviour data are turned into charts and reports so managers can quickly understand how the fleet is running.",
+            body: "Using ECharts, vehicle status and behaviour data are turned into charts and reports so managers can quickly understand how the fleet is running.",
           },
         ],
       },
@@ -66,7 +66,7 @@ export default {
       title: ["Fleet Management System"],
       subtitle: "(Maintenance & optimization)",
       tech: [
-        ["Language", "Vue 2"],
+        ["Framework", "Vue 2"],
         ["Maps & charts", "OpenLayers / ECharts"],
         ["Site type", "B2B platform"],
       ],
@@ -80,7 +80,7 @@ export default {
           {
             title: ["Large track datasets", "made the map sluggish"],
             body: [
-              "A single day could produce more than 3,000 track points,",
+              "A single vehicle could produce more than 3,000 track points in a day,",
               "making both data loading and map interaction lag.",
             ],
           },
@@ -94,7 +94,7 @@ export default {
           {
             title: ["Faster loading"],
             body: [
-              "Loading went from more than 10 seconds to about 5,",
+              "Loading went from more than 10 seconds to about 5 seconds,",
               "and interacting with track points is much smoother.",
             ],
           },
@@ -108,7 +108,7 @@ export default {
     card: {
       title: "Fleet Management System 2.0",
       desc: [
-        "A brand-new version of the commercial fleet platform, built from UI/UX up.",
+        "A commercial fleet platform rebuilt from UI/UX by the team; I was responsible for front-end development.",
         "It offers vehicle tracking, status monitoring and visual behaviour analytics,",
         "helping managers stay on top of fleet operations in real time.",
       ],
@@ -170,6 +170,7 @@ export default {
       subtitle: "(UI design & front-end development)",
       tech: [
         ["Front end", "HTML, CSS, JavaScript"],
+        ["Framework", "Bootstrap 4"],
         ["Motion", "SVG animation & interactions"],
         ["UI design", "Figma"],
         ["Responsive", "RWD (desktop & mobile)"],

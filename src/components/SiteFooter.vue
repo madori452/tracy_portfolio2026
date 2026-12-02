@@ -4,7 +4,9 @@
     <p v-reveal="{ delay: 0.1 }" class="email">
       email: <a href="mailto:madori452@gmail.com">madori452@gmail.com</a>
     </p>
-    <p v-reveal="{ from: 'fade', delay: 0.2 }" class="copy">2026 © Design by Tracy</p>
+    <p v-reveal="{ from: 'fade', delay: 0.2 }" class="copy">
+      2026 © Design by Tracy
+    </p>
   </footer>
 </template>
 
@@ -40,5 +42,10 @@
   margin-top: 22px;
   font-weight: 700;
   font-size: 14px;
+}
+@media (max-width: 768px) {
+  .footer .title {
+    font-size: 24px;
+  }
 }
 </style>

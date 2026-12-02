@@ -4,19 +4,37 @@ import { useLocale } from "../../composables/useLocale";
 
 const { t } = useLocale();
 
-// Rail dots sit at the Figma y-positions (rail is 812px tall) so they line up with the cards.
+// 時間軸圓點依卡片實際位置計算（對齊每張卡片標題），卡片數量變動時不用手動調座標。
 // Pulse ripple ref: madori452.github.io/2022_web (Experience timeline).
-const RAIL_H = 812;
+const DOT_Y = 70; // 圓點距離卡片頂端的距離（Figma 數值）
 const DRAW_S = 1.6; // seconds for the line to draw top → bottom
-const dots = [70, 367, 645].map((y) => ({
-  style: { top: `${y}px`, "--dot-delay": `${0.1 + (y / RAIL_H) * DRAW_S}s` },
-}));
+const list = ref(null);
+const railH = ref(812);
+const dots = ref([]);
+function layoutDots() {
+  const el = list.value;
+  if (!el) return;
+  railH.value = el.offsetHeight;
+  dots.value = [...el.children].map((card) => {
+    const y = card.offsetTop + DOT_Y;
+    return {
+      style: {
+        top: `${y}px`,
+        "--dot-delay": `${0.1 + (y / railH.value) * DRAW_S}s`,
+      },
+    };
+  });
+}
 
 // The rail animates once it scrolls into view
 const rail = ref(null);
 const inView = ref(false);
 let observer;
+let resizer;
 onMounted(() => {
+  layoutDots();
+  resizer = new ResizeObserver(layoutDots);
+  resizer.observe(list.value);
   observer = new IntersectionObserver(
     ([e]) => {
       if (!e.isIntersecting) return;
@@ -27,7 +45,10 @@ onMounted(() => {
   );
   observer.observe(rail.value);
 });
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+  observer?.disconnect();
+  resizer?.disconnect();
+});
 </script>
 
 <template>
@@ -35,7 +56,13 @@ onBeforeUnmount(() => observer?.disconnect());
     <div class="container inner">
       <h2 v-reveal="'down'" class="section-title">Experience</h2>
       <div class="timeline">
-        <div ref="rail" class="rail" :class="{ in: inView }" aria-hidden="true">
+        <div
+          ref="rail"
+          class="rail"
+          :class="{ in: inView }"
+          :style="{ height: `${railH}px` }"
+          aria-hidden="true"
+        >
           <span class="rail-line" />
           <span
             v-for="(dot, i) in dots"
@@ -50,7 +77,7 @@ onBeforeUnmount(() => observer?.disconnect());
             </template>
           </span>
         </div>
-        <ol class="cards">
+        <ol ref="list" class="cards">
           <li
             v-for="(job, i) in t('experience')"
             :key="job.title"
@@ -80,14 +107,13 @@ onBeforeUnmount(() => observer?.disconnect());
 
 .timeline {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 46px;
 }
 
 .rail {
   position: relative;
   width: 48px;
-  height: 812px;
   flex-shrink: 0;
 }
 
@@ -181,9 +207,12 @@ onBeforeUnmount(() => observer?.disconnect());
   }
 }
 
-/* cards sit at the Figma offsets (0 / 302 / 565.5) so they line up with the rail's dots */
+/* 卡片依序排列，時間軸圓點由 layoutDots() 依卡片位置對齊 */
 .cards {
-  display: grid;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -192,7 +221,6 @@ onBeforeUnmount(() => observer?.disconnect());
 }
 
 .card {
-  grid-area: 1 / 1;
   padding: 32px;
   border: 1px solid var(--c-border);
   border-radius: 12px;
@@ -200,7 +228,6 @@ onBeforeUnmount(() => observer?.disconnect());
   display: flex;
   flex-direction: column;
   gap: 0;
-  align-self: start;
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
@@ -211,14 +238,6 @@ onBeforeUnmount(() => observer?.disconnect());
   transform: translateX(6px);
   border-color: var(--c-accent);
   box-shadow: 0 8px 24px rgba(131, 30, 210, 0.12);
-}
-
-.card:nth-child(2) {
-  margin-top: 302px;
-}
-
-.card:nth-child(3) {
-  margin-top: 565.5px;
 }
 
 .card-title {
@@ -240,8 +259,6 @@ onBeforeUnmount(() => observer?.disconnect());
     gap: 24px;
   }
   .card {
-    grid-area: auto;
-    margin-top: 0 !important;
     position: relative;
     border-left: 4px solid var(--c-primary-soft);
   }
@@ -249,7 +266,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
 @media (max-width: 768px) {
   .experience {
-    padding: 72px 0;
+    padding: 52px 0;
   }
   .card {
     padding: 24px 20px;

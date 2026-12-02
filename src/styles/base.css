@@ -1,16 +1,16 @@
 /* Design tokens taken from the Figma variables (primary/main01…04, Text/*, bg/*). */
 :root {
-  --c-primary: #831ed2;          /* primary/main01 */
-  --c-primary-soft: #c084fc;     /* primary/main02 */
-  --c-primary-deep: #430077;     /* primary/main03 */
-  --c-sky: #94d8ff;              /* primary/main04 */
-  --c-periwinkle: #b7c1f8;       /* 前端作品圖底色 */
+  --c-primary: #831ed2; /* primary/main01 */
+  --c-primary-soft: #c084fc; /* primary/main02 */
+  --c-primary-deep: #430077; /* primary/main03 */
+  --c-sky: #94d8ff; /* primary/main04 */
+  --c-periwinkle: #b7c1f8; /* 前端作品圖底色 */
 
-  --c-accent: var(--c-primary);  /* section titles, links */
-  --c-text: #061e2f;             /* Text/blcak01 */
-  --c-text-muted: #555555;       /* Text/gray01 */
+  --c-accent: var(--c-primary); /* section titles, links */
+  --c-text: #061e2f; /* Text/blcak01 */
+  --c-text-muted: #555555; /* Text/gray01 */
   --c-nav-link: #7d7d7d;
-  --c-bg: #f2f2f2;               /* bg/light */
+  --c-bg: #f2f2f2; /* bg/light */
   --c-surface: #ffffff;
   --c-border: #d9cfe8;
   --c-divider: #dee3e5;
@@ -24,12 +24,12 @@
   --hero-number: #831ed2;
   --hero-grid: rgba(39, 39, 39, 0.07);
   --hero-title-shadow: 6px 2px 4px rgba(78, 78, 78, 0.17);
-  --hero-flow-line: rgba(131, 30, 210, 0.1);  /* 流線底線 */
-  --hero-flow-a: #831ed2;                     /* 流線光束漸層 */
+  --hero-flow-line: rgba(131, 30, 210, 0.1); /* 流線底線 */
+  --hero-flow-a: #831ed2; /* 流線光束漸層 */
   --hero-flow-b: #5ab8ff;
 
-  --font-en: 'Noto Serif', 'Noto Sans TC', Georgia, serif;
-  --font-zh: 'Noto Sans TC', 'Noto Serif', system-ui, sans-serif;
+  --font-en: "Noto Serif", "Noto Sans TC", Georgia, serif;
+  --font-zh: "Noto Sans TC", "Noto Serif", system-ui, sans-serif;
 
   --container: 1132px;
   --gutter: 154px;
@@ -37,13 +37,13 @@
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --c-accent: var(--c-primary-soft);
-  --c-text: #ffffff;              /* Text/white01 */
+  --c-text: #ffffff; /* Text/white01 */
   --c-text-muted: #c9c5d6;
   --c-nav-link: #ffffff;
-  --c-bg: #1a192b;                /* bg/dark */
-  --c-surface: #2c2b3b;           /* bg/dark02 */
+  --c-bg: #1a192b; /* bg/dark */
+  --c-surface: #2c2b3b; /* bg/dark02 */
   --c-border: rgba(255, 255, 255, 0.1);
   --c-divider: rgba(255, 255, 255, 0.45);
   --c-tag-border: #c4bfcf;
@@ -79,11 +79,13 @@ body {
   color: var(--c-text);
   font-family: var(--font-zh);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 /* English version: Latin typeface first */
-:root[lang='en'] body {
+:root[lang="en"] body {
   font-family: var(--font-en);
 }
 
@@ -115,6 +117,14 @@ h2,
 h3 {
   margin: 0;
   font-weight: 700;
+  /* 避免標題最後一行只剩一兩個字 */
+  text-wrap: balance;
+}
+
+/* 段落與卡片描述：減少孤字換行 */
+p,
+li {
+  text-wrap: pretty;
 }
 
 .container {
@@ -151,7 +161,9 @@ h3 {
   font-size: 20px;
   line-height: 28px;
   color: var(--c-accent);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .btn-outline:hover,
@@ -191,6 +203,12 @@ h3 {
   }
   .section-title {
     font-size: 32px;
+    margin-top: 40px;
+  }
+  .btn-outline {
+    font-size: 18px;
+    height: 49px;
+    min-width: 162px;
   }
 }
 

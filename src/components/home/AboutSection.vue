@@ -33,7 +33,7 @@ const skills = computed(() =>
     </div>
 
     <div class="container inner">
-      <h2 v-reveal="'down'" class="section-title">About Me Tracy</h2>
+      <h2 v-reveal="'down'" class="section-title">{{ t("about.title") }}</h2>
 
       <div class="intro">
         <div v-reveal class="bio">
@@ -264,6 +264,27 @@ const skills = computed(() =>
   }
   .card {
     min-height: 0;
+  }
+}
+
+/* 手機：照片等比縮小為 60%（287px → 172px） */
+@media (max-width: 768px) {
+  .pic {
+    width: 220px;
+    height: 198px;
+  }
+  .photo {
+    left: 24px;
+    top: 13px;
+    width: 172px;
+    height: 172px;
+  }
+  .photo img {
+    top: -7.75px;
+    height: 187.7px;
+  }
+  .inner {
+    gap: 36px;
   }
 }
 

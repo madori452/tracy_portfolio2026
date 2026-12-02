@@ -17,7 +17,6 @@ export const screens = {
     video: "assets/works/fleet-map-screen-video.mp4",
     box: { left: "6.35%", top: "9.76%", width: "87.29%", height: "56.2%" },
     front: true,
-    shadow: "3px 4px 10.1px 0 #d6ceb3",
   },
   fleet2: {
     src: "assets/works/fleet2-screen.png", // 影片載入前的封面
@@ -46,9 +45,9 @@ export const projects = [
   {
     slug: "fleet-app",
     category: "frontend",
-    navTitle: "車隊管理系統（WEB APP）",
+    navTitle: "車隊管理系統（Web App）",
     card: {
-      title: "車隊管理系統( WEB APP )",
+      title: "車隊管理系統（Web App）",
       tags: ["Angular", "Figma", "B2B"],
       desc: [
         "此系統為企業內部使用之車隊即時監控平台手機版本。",
@@ -62,12 +61,12 @@ export const projects = [
       },
     },
     page: {
-      title: ["車隊管理系統( WEB APP )"],
-      subtitle: "(系統開發)",
+      title: ["車隊管理系統（Web App）"],
+      subtitle: "（系統開發）",
       cover: "fleet",
       tech: [
         ["前端框架", "Angular 20、TypeScript"],
-        ["圖表", "ECharts.js"],
+        ["圖表", "ECharts"],
         ["地圖", "OpenLayers"],
         ["UI 設計", "Figma"],
       ],
@@ -91,7 +90,7 @@ export const projects = [
           },
           {
             title: ["視覺化圖表與報表 - 把車輛資料轉成一看就懂的圖表"],
-            body: "使用 ECharts.js 將車輛狀態與行為資料轉為圖表與報表，協助管理人員快速理解車隊運行情形。",
+            body: "使用 ECharts 將車輛狀態與行為資料轉為圖表與報表，協助管理人員快速理解車隊運行情形。",
           },
         ],
       },
@@ -102,10 +101,10 @@ export const projects = [
     category: "frontend",
     navTitle: "車隊管理系統｜維護與優化",
     card: {
-      title: "車隊管理系統(系統維護 & 優化)",
+      title: "車隊管理系統（系統維護 & 優化）",
       tags: ["Vue 2", "OpenLayers", "B2B"],
       desc: [
-        "現有的商業車隊平台，在線產品。",
+        "現有的商業車隊平台，已上線產品。",
         "主要進行現有系統的維護以及車隊軌跡查詢優化。",
       ],
       panel: {
@@ -117,12 +116,12 @@ export const projects = [
     },
     page: {
       title: ["車隊管理系統"],
-      subtitle: "(系統維護 & 優化)",
+      subtitle: "（系統維護 & 優化）",
       cover: "fleet",
       tech: [
-        ["程式語言", "VUE 2"],
+        ["前端框架", "Vue 2"],
         ["地圖與圖表", "OpenLayers / ECharts"],
-        ["網站種類", "B2B 網站"],
+        ["網站類型", "B2B 網站"],
       ],
       overview: [
         "這是一個已上線營運的 B2B 商用車隊管理平台。",
@@ -141,8 +140,8 @@ export const projects = [
           {
             title: ["大量軌跡資料", "導致地圖操作卡頓"],
             body: [
-              "一天最高會有超過3000筆軌跡資料，",
-              "導致資料導入以及地圖操作的時候都會造成卡頓。",
+              "單一車輛單日最多超過 3,000 筆軌跡資料，",
+              "導致資料載入以及地圖操作的時候都會造成卡頓。",
             ],
             small: true,
           },
@@ -153,7 +152,7 @@ export const projects = [
           {
             title: ["改善載入效率"],
             body: [
-              "優化前資料載入要花10秒鐘以上，現在5秒即可，",
+              "優化前資料載入需 10 秒以上，優化後約 5 秒，",
               "軌跡點位顯示操作也更加順暢。",
             ],
             small: true,
@@ -167,10 +166,10 @@ export const projects = [
     category: "frontend",
     navTitle: "車隊 2.0 管理系統",
     card: {
-      title: "車隊2.0管理系統",
+      title: "車隊 2.0 管理系統",
       tags: ["Angular", "Figma", "B2B"],
       desc: [
-        "從UIUX開始打造的全新版本的商業車隊平台。",
+        "團隊從 UI/UX 開始重新打造的商業車隊平台，我負責前端開發。",
         "提供車輛位置追蹤、狀態監控與行為視覺化分析，",
         "協助管理人員即時掌握車隊運行狀況。",
       ],
@@ -182,8 +181,8 @@ export const projects = [
       },
     },
     page: {
-      title: ["車隊2.0管理系統"],
-      subtitle: "(系統開發)",
+      title: ["車隊 2.0 管理系統"],
+      subtitle: "（系統開發）",
       cover: "fleet",
       tech: [
         ["前端框架", "Angular 20、TypeScript"],
@@ -228,7 +227,7 @@ export const projects = [
     navTitle: "Presto 企業形象網站",
     card: {
       title: "Presto 品牌展示網站",
-      tags: ["BS4", "B2C"],
+      tags: ["B2B", "RWD"],
       desc: [
         "此專案為企業形象網站設計規劃，主要協助品牌建立清楚、專業且具科技感的線上形象。網站以簡潔的視覺風格呈現企業服務內容，並透過 SVG 動畫與互動效果，提升使用者瀏覽體驗與品牌記憶點。",
       ],
@@ -240,6 +239,7 @@ export const projects = [
       cover: "omnia",
       tech: [
         ["前端技術", "HTML、CSS、JavaScript"],
+        ["前端框架", "Bootstrap 4"],
         ["動態效果", "SVG 動畫與互動效果"],
         ["UI 設計", "Figma"],
         ["響應式設計", "RWD（桌機與手機）"],
@@ -257,7 +257,7 @@ export const projects = [
         steps: [
           {
             title: ["用清楚的架構傳達企業定位"],
-            body: "cover以主標語與主要行動按鈕直接帶出「能源與車載解決方案」，後續依序安排願景、五步驟運作流程、成果數據、全球合作夥伴與參展活動，讓訪客由淺入深認識公司。",
+            body: "主視覺區以主標語與主要行動按鈕直接帶出「能源與車載解決方案」，後續依序安排願景、五步驟運作流程、成果數據、全球合作夥伴與參展活動，讓訪客由淺入深認識公司。",
           },
           {
             title: ["視覺化呈現，讓抽象的服務好理解"],
@@ -314,11 +314,11 @@ export const projects = [
           },
           {
             title: ["互動：用動態與影片帶出活動氛圍"],
-            body: "cover使用循環播放的背景影片，搭配活動倒數與預購人數，讓使用者一進頁面就看到活動重點。並加入錨點導覽（設計、產品規格、立即購買），方便快速跳到想看的內容，產品介紹中也嵌入影片與燈號模式示範。",
+            body: "主視覺區使用循環播放的背景影片，搭配活動倒數與預購人數，讓使用者一進頁面就看到活動重點。並加入錨點導覽（設計、產品規格、立即購買），方便快速跳到想看的內容，產品介紹中也嵌入影片與燈號模式示範。",
           },
           {
             title: ["整頁開發：把大量產品資訊整理成好閱讀的頁面"],
-            body: "將無線充電、Qi 相容性、燈號模式、安全防護、設計細節與規格表，分區塊安排，搭配圖片、GIF 與影片，並在cover、功能介紹與推薦配件處放置購買連結，縮短使用者到購買頁的路徑。",
+            body: "將無線充電、Qi 相容性、燈號模式、安全防護、設計細節與規格表，分區塊安排，搭配圖片、GIF 與影片，並在主視覺區、功能介紹與推薦配件處放置購買連結，縮短使用者到購買頁的路徑。",
           },
         ],
       },
@@ -361,8 +361,8 @@ export const projects = [
         numberAbove: true,
         threads: {
           src: "assets/projects/threads.png",
-          promptLabel: "完整Prompt >",
-          // 點「完整Prompt」後在 modal 顯示
+          promptLabel: "完整 Prompt >",
+          // 點「完整 Prompt」後在 modal 顯示
           prompt: {
             intro: [
               "先把 Notion 網址分享給 AI，",
@@ -429,7 +429,7 @@ export const projects = [
 
 export const categories = [
   { key: "frontend", label: "前端開發" },
-  { key: "uiux", label: "UI/UX設計" },
+  { key: "uiux", label: "UI/UX 設計" },
   { key: "ai", label: "AI 實驗" },
 ];
 

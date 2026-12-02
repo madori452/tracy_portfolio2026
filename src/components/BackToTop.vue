@@ -58,10 +58,15 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
   opacity: 0;
 }
 
-@media (max-width: 768px) {
+/* 手機：縮小按鈕並避開底部安全區域（iPhone 底部橫條） */
+@media (max-width: 767.98px) {
   .to-top {
     right: 16px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    font-size: 20px;
   }
 }
 </style>

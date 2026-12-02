@@ -20,12 +20,13 @@ export default {
     hero: {
       lead: [
         { num: "3", text: "年以上的前端開發經驗" },
-        { num: "3", text: "年以上的UI/UX經驗" },
+        { num: "3", text: "年以上的 UI/UX 經驗" },
       ],
       and: "＆",
       cta: "更多關於我",
     },
     about: {
+      title: "About Me",
       // **…** 之間的文字以主色強調
       bio: [
         [
@@ -37,7 +38,7 @@ export default {
         [
           "在設計的過程中，我發現前端也很有趣，",
           "後來慢慢學習，成為前端工程師。",
-          "目前已參與 2 個 B2B 大型線上產品，以及為維護優化現有平台。",
+          "參與過 2 個 B2B 大型線上產品，也負責既有平台的維護與優化。",
         ],
         [
           "同時，我也持續學習 **AI 工具（Claude、Copilot）**，",
@@ -66,7 +67,7 @@ export default {
             "Bootstrap、Tailwind CSS",
             "OpenLayers、KW Map",
             "ECharts、Chart.js",
-            "MapPlus（以MapLibre為基底開發的地圖）",
+            "MapPlus（以 MapLibre 為基底開發的地圖）",
           ],
         },
         {
@@ -74,6 +75,7 @@ export default {
           items: [
             "PrimeNG、NgBootstrap、Vuetify",
             "Git、GitHub、GitLab",
+            "GitHub Actions（CI/CD）、GitHub Pages",
             "Jasmine、Karma",
             "npm、Unit Testing",
           ],
@@ -92,15 +94,19 @@ export default {
     },
     experience: [
       {
-        title: "2023 - 2026 勤崴國際 網頁前端工程師",
+        title: "2023–2026 勤崴國際 網頁前端工程師",
         lines: [
           "擔任前端工程師，負責車隊管理平台的系統維護、功能開發及介面優化，",
           "並參與中興保全手機版車隊管理系統開發，涵蓋車輛即時監控、影像串接與報表呈現。",
-          "目前主要負責既有平台架構重整，將 Vue 2 逐步遷移至 Angular，並導入 KW Map，優化地圖功能、操作流程與使用者體驗，提升系統維護性。",
+          "主要負責既有平台的架構重整，將 Vue 2 逐步遷移至 Angular，並導入 KW Map，優化地圖功能、操作流程與使用者體驗，提升系統維護性。",
         ],
       },
       {
-        title: "2020 - 2022 ECS 精英電腦 UI Designer & 前端設計",
+        title: "2022–2023 前端自學",
+        lines: ["自學 HTML、CSS、JavaScript 與 Vue，並完成個人練習專案。"],
+      },
+      {
+        title: "2020–2022 ECS 精英電腦 UI Designer & 前端設計",
         lines: [
           "使用 Figma 規劃系統 UI 與建立 Design Guideline。",
           "與前端工程師協作，將設計稿轉換為實際 Web 介面。",
@@ -112,7 +118,7 @@ export default {
         lines: [
           "負責品牌網站與活動頁前端切版，",
           "使用 HTML / CSS / JavaScript 製作 RWD 網頁。",
-          "參與APP製作, 使用 Sketch、Zeplin 進行設計交付與溝通。",
+          "參與 App 製作，使用 Sketch、Zeplin 進行設計交付與溝通。",
         ],
       },
     ],
@@ -168,12 +174,13 @@ export default {
       cta: "More about me",
     },
     about: {
+      title: "About Me",
       bio: [
         [
           "Hi, I'm Tracy — a front-end engineer who loves building products that look good and work well. I have **3+ years of UI/UX design experience and 3+ years of front-end development**, and I've planned and designed more than 10 B2C websites.",
         ],
         [
-          "While working as a designer, I found front-end development fascinating, so I kept learning and became a front-end engineer. I have since worked on 2 large-scale B2B products in production, as well as maintaining and optimizing an existing platform.",
+          "While working as a designer, I found front-end development fascinating, so I kept learning and became a front-end engineer. I worked on 2 large-scale B2B products in production and was also responsible for maintaining and optimizing an existing platform.",
         ],
         [
           "I also keep learning **AI tools (Claude, Copilot)** to work more efficiently while building cleaner, more maintainable code.",
@@ -208,6 +215,7 @@ export default {
           items: [
             "PrimeNG, NgBootstrap, Vuetify",
             "Git, GitHub, GitLab",
+            "GitHub Actions (CI/CD), GitHub Pages",
             "Jasmine, Karma",
             "npm, Unit Testing",
           ],
@@ -228,9 +236,15 @@ export default {
       {
         title: "2023 – 2026  Kingwaytek · Front-End Engineer",
         lines: [
-          "Maintain, build features for and refine the UI of a fleet management platform.",
+          "Maintained, built features for and refined the UI of a fleet management platform.",
           "Worked on the mobile fleet management system for SECOM Taiwan, covering real-time vehicle monitoring, video streaming integration and reporting.",
-          "Currently leading the restructuring of the existing platform: gradually migrating it from Vue 2 to Angular and adopting KW Map to improve map features, workflows, user experience and maintainability.",
+          "Was responsible for restructuring the existing platform: gradually migrating it from Vue 2 to Angular and adopting KW Map to improve map features, workflows, user experience and maintainability.",
+        ],
+      },
+      {
+        title: "2022 – 2023  Self-taught Front-End Development",
+        lines: [
+          "Taught myself HTML, CSS, JavaScript and Vue, and completed personal practice projects.",
         ],
       },
       {
@@ -267,7 +281,8 @@ export default {
       back: "Back to My Works",
       screenAlt: "screenshot",
       threadsAlt: "Screenshot of the original Threads post",
-      mockupNote: "*Redesigned and de-identified image, not the actual product interface",
+      mockupNote:
+        "*Redesigned and de-identified image, not the actual product interface",
       promptTitle: "Full prompt",
       copy: "Copy prompt",
       copied: "Copied",

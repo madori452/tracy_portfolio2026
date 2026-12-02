@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
 import { useLocale } from './composables/useLocale'
+import { getProject } from './data/projects'
 
 // Hash history so the built site works on any static host (GitHub Pages etc.)
 // without server-side rewrite rules.
@@ -42,6 +43,13 @@ const { setLocale } = useLocale()
 // block body on purpose: a guard's return value is treated as a redirect
 router.beforeEach((to) => {
   setLocale(to.params.lang === 'en' ? 'en' : 'zh')
+})
+
+// 切換頁面時更新分頁標題，例如「車隊 2.0 管理系統 | Tracy's Portfolio」（中英文各自對應）
+const SITE_TITLE = "Tracy's Portfolio"
+router.afterEach((to) => {
+  const project = to.name === 'project' && getProject(to.params.slug, to.params.lang === 'en' ? 'en' : 'zh')
+  document.title = project ? `${project.navTitle} | ${SITE_TITLE}` : SITE_TITLE
 })
 
 export default router

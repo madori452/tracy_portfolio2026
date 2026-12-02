@@ -1,16 +1,18 @@
 <script setup>
-import BlurBlobs from '../BlurBlobs.vue'
-import { useLocale } from '../../composables/useLocale'
-import { emphasisParts as parts } from '../../utils/emphasis'
+import BlurBlobs from "../BlurBlobs.vue";
+import { useLocale } from "../../composables/useLocale";
+import { emphasisParts as parts } from "../../utils/emphasis";
 
-const { t } = useLocale()
+const { t } = useLocale();
 </script>
 
 <template>
   <section class="future" id="future">
     <BlurBlobs />
     <div class="glow" aria-hidden="true">
-      <div class="glow-rot"><img :src="'assets/about/future-glow.png'" alt="" /></div>
+      <div class="glow-rot">
+        <img :src="'assets/about/future-glow.png'" alt="" />
+      </div>
     </div>
     <div class="container inner">
       <h2 v-reveal="'down'" class="section-title">About Future</h2>
@@ -90,6 +92,11 @@ const { t } = useLocale()
   }
   .text br {
     display: none;
+  }
+}
+@media (max-width: 768px) {
+  .future {
+    padding: 52px 0;
   }
 }
 </style>
