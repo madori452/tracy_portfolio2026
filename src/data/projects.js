@@ -33,7 +33,8 @@ export const screens = {
     background: "#fff",
   },
   omnia: {
-    src: "assets/projects/omnia-screen.png",
+    src: "assets/projects/omnia-screen.png", // 影片載入前的封面
+    video: "assets/works/omnia-screen-video.mp4", // 2462×1340，比例比螢幕框略寬，左右會被裁掉約 1.4%
     box: { left: "0", top: "4.08%", width: "100.07%", height: "69.02%" },
     img: { width: "106.61%", height: "100%", top: "0", left: "-3.3%" },
   },
