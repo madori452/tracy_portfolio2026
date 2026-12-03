@@ -99,4 +99,12 @@ const { t } = useLocale();
     padding: 52px 0;
   }
 }
+
+/* 手機版隱藏大面積 filter: blur(100px) 光暈（模糊範圍外擴後的圖層非常吃記憶體），
+   背景色彩由 BlurBlobs 提供 */
+@media (max-width: 768px) {
+  .glow {
+    display: none;
+  }
+}
 </style>

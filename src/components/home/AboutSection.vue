@@ -469,23 +469,13 @@ function toggle(i) {
     transform: rotate(180deg);
   }
 
-  /* 用 grid-template-rows 0fr → 1fr 做高度展開動畫 */
+  /* 直接開關、不做高度動畫：展開動畫期間每一格都會讓下方整頁重新排版與重繪，
+     手機上會看起來像畫面重新 render */
   .card-collapse {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition:
-      grid-template-rows 0.3s ease,
-      visibility 0s linear 0.3s;
-    visibility: hidden;
+    display: none;
   }
   .card.open .card-collapse {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows 0.3s ease;
-  }
-  .card-body {
-    min-height: 0;
-    overflow: hidden;
+    display: block;
   }
   .list {
     padding: 0 20px 18px 74px; /* 對齊標題文字（20 + 40 icon + 14 間距） */
@@ -493,10 +483,17 @@ function toggle(i) {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chevron,
-    .card-collapse {
+    .chevron {
       transition: none;
     }
+  }
+}
+
+/* 手機版隱藏大面積 filter: blur(100px) 光暈（模糊範圍外擴後的圖層非常吃記憶體），
+   背景色彩由 BlurBlobs 提供 */
+@media (max-width: 768px) {
+  .glow {
+    display: none;
   }
 }
 </style>

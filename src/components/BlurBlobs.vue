@@ -108,4 +108,15 @@ onBeforeUnmount(() => {
     animation: none;
   }
 }
+
+/* 手機版：每顆光暈若是獨立 GPU 圖層（will-change + 600px 偏移、140px 模糊陰影），
+   以 3 倍像素密度計算單顆就要數十 MB，兩個區塊共 18 顆會讓 iOS Safari 記憶體不足而關閉分頁
+   （「無法開啟這個網頁」）。手機版停止漂浮並取消獨立圖層，讓光暈只畫一次在區塊背景上。 */
+@media (max-width: 768px) {
+  .blobs span {
+    animation: none;
+    will-change: auto;
+    backface-visibility: visible;
+  }
+}
 </style>
