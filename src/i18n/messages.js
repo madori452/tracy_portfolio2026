@@ -9,6 +9,7 @@ export default {
     nav: {
       home: "Tracy 首頁",
       menu: "選單",
+      experiencePager: "經歷卡片頁碼",
       about: "關於我",
       works: "作品集",
       resume: "履歷表",
@@ -23,7 +24,7 @@ export default {
         { num: "3", text: "年以上的 UI/UX 經驗" },
       ],
       and: "＆",
-      cta: "更多關於我",
+      cta: "下載履歷表",
     },
     about: {
       title: "About Me",
@@ -31,6 +32,7 @@ export default {
       bio: [
         [
           "HI，我是董翠峰，Tracy。",
+          "畢業於淡江大學資訊傳播學系，",
           "是一位想要創造出好看又好用產品的前端工程師，",
           "擁有 **3 年以上 UI/UX 設計與 3 年以上前端開發經驗**，",
           "曾規劃並設計 10 個以上的 B2C 網站。",
@@ -38,12 +40,6 @@ export default {
         [
           "在設計的過程中，我發現前端也很有趣，",
           "後來慢慢學習，成為前端工程師。",
-          "參與過 2 個 B2B 大型線上產品，也負責既有平台的維護與優化。",
-        ],
-        [
-          "同時，我也持續學習 **AI 工具（Claude、Copilot）**，",
-          "在提升開發效率的同時，",
-          "打造更乾淨、好維護的程式碼架構。",
         ],
       ],
       photoAlt: "Tracy 的照片",
@@ -157,6 +153,7 @@ export default {
     nav: {
       home: "Tracy — home",
       menu: "Menu",
+      experiencePager: "Experience cards",
       about: "About",
       works: "Works",
       resume: "Resume",
@@ -171,19 +168,16 @@ export default {
         { num: "3+", text: " years of UI/UX design" },
       ],
       and: "&",
-      cta: "More about me",
+      cta: "Download Resume",
     },
     about: {
       title: "About Me",
       bio: [
         [
-          "Hi, I'm Tracy — a front-end engineer who loves building products that look good and work well. I have **3+ years of UI/UX design experience and 3+ years of front-end development**, and I've planned and designed more than 10 B2C websites.",
+          "Hi, I'm Tracy — a graduate of the Department of Information and Communication at Tamkang University and a front-end engineer who loves building products that look good and work well. I have **3+ years of UI/UX design experience and 3+ years of front-end development**, and I've planned and designed more than 10 B2C websites.",
         ],
         [
-          "While working as a designer, I found front-end development fascinating, so I kept learning and became a front-end engineer. I worked on 2 large-scale B2B products in production and was also responsible for maintaining and optimizing an existing platform.",
-        ],
-        [
-          "I also keep learning **AI tools (Claude, Copilot)** to work more efficiently while building cleaner, more maintainable code.",
+          "While working as a designer, I found front-end development fascinating, so I kept learning and became a front-end engineer.",
         ],
       ],
       photoAlt: "Photo of Tracy",

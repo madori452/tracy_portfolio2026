@@ -5,10 +5,14 @@ import { hero } from "../../data/illustrations";
 import { useTheme } from "../../composables/useTheme";
 import { useLocale } from "../../composables/useLocale";
 import { appReady } from "../../composables/useAppReady";
+import resumeZh from "../../resume/rsume_zh.pdf?url";
+import resumeEn from "../../resume/rsume_en.pdf?url";
 
 const { theme } = useTheme();
 const { t, isEn } = useLocale();
 const base = computed(() => `assets/hero-${theme.value}`);
+// CTA 連到目前語言的履歷表 PDF（與導覽列「履歷表」相同）
+const resumeHref = computed(() => (isEn.value ? resumeEn : resumeZh));
 
 // Typewriter title. Untyped characters stay in the layout (hidden) so nothing shifts.
 const titleLines = ["Hi, I am Tracy,", "FrontEnd Engineer"];
@@ -370,9 +374,9 @@ onBeforeUnmount(() => heroObserver?.disconnect());
           >
         </template>
       </p>
-      <RouterLink :to="{ name: 'home', hash: '#about' }" class="cta">{{
+      <a :href="resumeHref" class="cta" target="_blank" rel="noopener">{{
         t("hero.cta")
-      }}</RouterLink>
+      }}</a>
     </div>
 
     <RouterLink :to="{ name: 'home', hash: '#about' }" class="scroll-down">

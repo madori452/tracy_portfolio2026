@@ -73,6 +73,13 @@ html {
   scroll-padding-top: 80px;
 }
 
+/* 手機版導覽列為兩排（60 + 44px） */
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 104px;
+  }
+}
+
 body {
   margin: 0;
   background: var(--c-bg);

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useTheme } from "../composables/useTheme";
 import { useLocale } from "../composables/useLocale";
@@ -10,7 +10,6 @@ const { theme, toggleTheme } = useTheme();
 const { locale, t } = useLocale();
 const route = useRoute();
 const router = useRouter();
-const menuOpen = ref(false);
 
 const art = computed(() => `assets/hero-${theme.value}`);
 
@@ -30,8 +29,54 @@ const langs = [
   { key: "en", label: "EN" },
 ];
 
+// 首頁依捲動位置標示目前所在區塊（scroll spy）；作品內頁固定標示「作品集」
+// 區塊 id → 對應的選單項目；Hero 不對應任何項目
+const SECTION_TO_LINK = {
+  about: "about",
+  experience: "about",
+  works: "works",
+  future: "about",
+};
+const navEl = ref(null);
+const spyKey = ref(null);
+
+let ticking = false;
+function updateSpy() {
+  ticking = false;
+  if (route.name !== "home") return;
+  // 判定線：導覽列下緣再往下 1/3 個可視高度，區塊頂端越過這條線就算進入
+  const navH = navEl.value?.offsetHeight ?? 80;
+  const line = navH + (window.innerHeight - navH) / 3;
+  let current = null;
+  for (const id of Object.keys(SECTION_TO_LINK)) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= line) {
+      current = SECTION_TO_LINK[id];
+    }
+  }
+  spyKey.value = current;
+}
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(updateSpy);
+}
+
+onMounted(() => {
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
+});
+// 換頁（例如從作品頁回首頁）後重新判斷一次
+const removeAfterEach = router.afterEach(() => requestAnimationFrame(onScroll));
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("resize", onScroll);
+  removeAfterEach();
+});
+
 const activeKey = computed(() =>
-  route.name === "project" ? "works" : "about",
+  route.name === "project" ? "works" : route.name === "home" ? spyKey.value : null,
 );
 
 // CH / EN switch to the same page in the other language (/#/… ↔ /#/en/…)
@@ -44,41 +89,10 @@ function switchLang(key) {
     hash: route.hash,
   });
 }
-
-const closeMenu = () => (menuOpen.value = false);
-
-watch(() => route.fullPath, closeMenu);
-
-// 手機選單打開時鎖住背景頁面捲動
-watch(menuOpen, (open) => {
-  document.documentElement.style.overflow = open ? "hidden" : "";
-});
-
-function onKeydown(e) {
-  if (e.key === "Escape") closeMenu();
-}
-
-// 視窗放大回桌機版面時自動關閉選單
-const desktopMq =
-  typeof window !== "undefined" ? window.matchMedia("(min-width: 901px)") : null;
-function onMqChange(e) {
-  if (e.matches) closeMenu();
-}
-
-onMounted(() => {
-  window.addEventListener("keydown", onKeydown);
-  desktopMq?.addEventListener("change", onMqChange);
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener("keydown", onKeydown);
-  desktopMq?.removeEventListener("change", onMqChange);
-  document.documentElement.style.overflow = "";
-});
 </script>
 
 <template>
-  <header class="nav">
+  <header ref="navEl" class="nav">
     <div class="nav-inner">
       <RouterLink
         :to="{ name: 'home' }"
@@ -95,72 +109,63 @@ onBeforeUnmount(() => {
         <span class="logo-text">Tracy</span>
       </RouterLink>
 
-      <button
-        class="menu-btn"
-        :class="{ open: menuOpen }"
-        :aria-expanded="menuOpen"
-        aria-controls="site-links"
-        @click="menuOpen = !menuOpen"
-      >
-        <span class="sr-only">{{ t("nav.menu") }}</span>
-        <span class="bar" /><span class="bar" /><span class="bar" />
-      </button>
-
-      <nav id="site-links" class="links" :class="{ open: menuOpen }">
-        <template v-for="link in links" :key="link.key">
-          <RouterLink
-            v-if="link.to"
-            :to="link.to"
-            class="link"
-            :class="{ active: activeKey === link.key }"
-            @click="closeMenu"
-          >
-            {{ link.label }}
-          </RouterLink>
-          <a
-            v-else
-            :href="link.href"
-            class="link"
-            target="_blank"
-            rel="noopener"
-            @click="closeMenu"
-          >
-            {{ link.label }}
-          </a>
-        </template>
-
-        <span class="lang" role="group" :aria-label="t('nav.language')">
-          <template v-for="(l, i) in langs" :key="l.key">
-            <span v-if="i" aria-hidden="true"> / </span>
-            <button
-              class="lang-btn"
-              :class="{ current: locale === l.key }"
-              :aria-pressed="locale === l.key"
-              :lang="l.key === 'en' ? 'en' : 'zh-Hant'"
-              @click="switchLang(l.key)"
+      <div class="right">
+        <nav class="links">
+          <template v-for="link in links" :key="link.key">
+            <RouterLink
+              v-if="link.to"
+              :to="link.to"
+              class="link"
+              :class="{ active: activeKey === link.key }"
             >
-              {{ l.label }}
-            </button>
+              {{ link.label }}
+            </RouterLink>
+            <a
+              v-else
+              :href="link.href"
+              class="link"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ link.label }}
+            </a>
           </template>
-        </span>
+        </nav>
 
-        <!-- 開關：圓鈕在 Light 時靠左、Dark 時滑到右側，文字與底色跟著切換 -->
-        <button
-          class="theme-toggle"
-          :class="theme"
-          role="switch"
-          :aria-checked="theme === 'dark'"
-          :aria-label="theme === 'dark' ? t('nav.toLight') : t('nav.toDark')"
-          @click="toggleTheme"
-        >
-          <span class="toggle-label label-light" aria-hidden="true">Light</span>
-          <span class="toggle-label label-dark" aria-hidden="true">Dark</span>
-          <span class="toggle-knob">
-            <img class="toggle-dot" :src="`${art}/toggle-dot.svg`" alt="" />
-            <img class="toggle-icon" :src="`${art}/keyboard.png`" alt="" />
+        <div class="controls">
+          <span class="lang" role="group" :aria-label="t('nav.language')">
+            <template v-for="(l, i) in langs" :key="l.key">
+              <span v-if="i" aria-hidden="true"> / </span>
+              <button
+                class="lang-btn"
+                :class="{ current: locale === l.key }"
+                :aria-pressed="locale === l.key"
+                :lang="l.key === 'en' ? 'en' : 'zh-Hant'"
+                @click="switchLang(l.key)"
+              >
+                {{ l.label }}
+              </button>
+            </template>
           </span>
-        </button>
-      </nav>
+
+          <!-- 開關：圓鈕在 Light 時靠左、Dark 時滑到右側，文字與底色跟著切換 -->
+          <button
+            class="theme-toggle"
+            :class="theme"
+            role="switch"
+            :aria-checked="theme === 'dark'"
+            :aria-label="theme === 'dark' ? t('nav.toLight') : t('nav.toDark')"
+            @click="toggleTheme"
+          >
+            <span class="toggle-label label-light" aria-hidden="true">Light</span>
+            <span class="toggle-label label-dark" aria-hidden="true">Dark</span>
+            <span class="toggle-knob">
+              <img class="toggle-dot" :src="`${art}/toggle-dot.svg`" alt="" />
+              <img class="toggle-icon" :src="`${art}/keyboard.png`" alt="" />
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 </template>
@@ -224,7 +229,9 @@ onBeforeUnmount(() => {
   color: var(--c-text);
 }
 
-.links {
+.right,
+.links,
+.controls {
   display: flex;
   align-items: center;
   gap: 40px;
@@ -394,160 +401,83 @@ onBeforeUnmount(() => {
   }
 }
 
-.menu-btn {
-  display: none;
-  width: 40px;
-  height: 40px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-}
-
-.bar {
-  width: 22px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--c-text);
-  transition:
-    transform 0.25s ease,
-    opacity 0.2s ease;
-}
-
-/* 漢堡圖示 → ✕ */
-.menu-btn.open .bar:nth-child(2) {
-  transform: translateY(7px) rotate(45deg);
-}
-.menu-btn.open .bar:nth-child(3) {
-  opacity: 0;
-}
-.menu-btn.open .bar:nth-child(4) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
+/* 手機版：不用漢堡選單，直接展開成兩排固定在畫面最上方
+   第一排 Logo＋語言＋主題開關，第二排三個連結平均分布 */
 @media (max-width: 900px) {
-  .menu-btn {
-    display: flex;
+  .nav {
+    height: auto;
+  }
+
+  .nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo controls"
+      "links links";
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  .right {
+    display: contents;
+  }
+
+  .logo {
+    grid-area: logo;
+    height: 60px;
+  }
+
+  .controls {
+    grid-area: controls;
+    gap: 16px;
   }
 
   .links {
-    position: absolute;
-    top: 80px;
-    left: 0;
-    right: 0;
-    height: calc(100vh - 80px);
-    height: calc(100dvh - 80px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    grid-area: links;
+    justify-content: space-around;
     gap: 0;
-    padding: 8px 0 calc(40px + env(safe-area-inset-bottom));
-    background: var(--c-nav-bg);
+    height: 44px;
+    margin: 0 -16px;
     border-top: 1px solid var(--c-border, rgba(0, 0, 0, 0.06));
-    /* 隱藏狀態：保留在版面中，開關都能淡入淡出 */
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.25s ease,
-      visibility 0s linear 0.25s;
   }
 
-  .links.open {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.25s ease;
-  }
-
-  /* 項目依序往上浮現 */
-  .links > * {
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .links.open > * {
-    opacity: 1;
-    transform: none;
-  }
-
-  .links.open > :nth-child(1) { transition-delay: 0.04s; }
-  .links.open > :nth-child(2) { transition-delay: 0.08s; }
-  .links.open > :nth-child(3) { transition-delay: 0.12s; }
-  .links.open > :nth-child(4) { transition-delay: 0.16s; }
-  .links.open > :nth-child(5) { transition-delay: 0.2s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .links,
-    .links > *,
-    .bar {
-      transition: none !important;
-    }
-  }
-
-  /* 滿版列表與分隔線 */
   .link {
-    display: block;
-    padding: 18px 20px;
-    font-size: 17px;
-    border-bottom: 1px solid var(--c-border, rgba(0, 0, 0, 0.08));
+    font-size: 15px;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .link:active {
-    background: var(--c-border, rgba(0, 0, 0, 0.04));
-  }
-
-  /* 目前頁面：左側紫色短線取代底線 */
   .link::after {
-    left: 0;
-    right: auto;
-    top: 18px;
-    bottom: 18px;
-    width: 3px;
-    height: auto;
-    transform: scaleY(0);
+    bottom: -4px;
   }
 
   /* 觸控裝置點擊後 :hover 會殘留，只顯示目前頁面的標示 */
-  .link:hover::after {
-    transform: scaleY(0);
-  }
   .link:hover {
     color: var(--c-nav-link);
+  }
+  .link:hover::after {
+    transform: scaleX(0);
   }
   .link.active,
   .link.active:hover {
     color: var(--c-text);
   }
   .link.active::after {
-    transform: scaleY(1);
-  }
-
-  .lang {
-    padding: 20px 20px 0;
+    transform: scaleX(1);
   }
 
   /* 加大 CH / EN 的點擊範圍 */
   .lang-btn {
-    padding: 8px 4px;
+    padding: 8px 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-text {
+    font-size: 20px;
   }
 
-  .theme-toggle {
-    margin: 16px 20px 0;
-    align-self: flex-start;
+  .controls {
+    gap: 10px;
   }
 }
 </style>

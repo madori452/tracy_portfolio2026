@@ -1,6 +1,6 @@
 <script setup>
 import BlurBlobs from "../BlurBlobs.vue";
-import { computed } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import LayeredArt from "../LayeredArt.vue";
 import { useLocale } from "../../composables/useLocale";
 import { emphasisParts as parts } from "../../utils/emphasis";
@@ -14,15 +14,59 @@ import {
 const { t } = useLocale();
 
 // Card titles and art are shared; subtitle / items come from the locale messages
+// icon：手機版收合選單標題用的線條圖示（24×24，stroke 跟著文字顏色）
 const cards = [
-  { title: "FrontEnd", art: skillFrontEnd },
-  { title: "Web UI & GIS", art: skillGis },
-  { title: "Engineering & Tools", art: skillKeyboard },
-  { title: "AI & Design Workflow", art: skillAi, tight: true },
+  {
+    title: "FrontEnd",
+    art: skillFrontEnd,
+    icon: ["M8 7l-5 5 5 5", "M16 7l5 5-5 5", "M14 4l-4 16"],
+  },
+  {
+    title: "Web UI & GIS",
+    art: skillGis,
+    icon: [
+      "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z",
+      "M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+    ],
+  },
+  {
+    title: "Engineering & Tools",
+    art: skillKeyboard,
+    icon: [
+      "M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z",
+      "M6 10h.01M10 10h.01M14 10h.01M18 10h.01",
+      "M7 14h10",
+    ],
+  },
+  {
+    title: "AI & Design Workflow",
+    art: skillAi,
+    tight: true,
+    icon: [
+      "M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z",
+      "M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z",
+    ],
+  },
 ];
 const skills = computed(() =>
   cards.map((c, i) => ({ ...c, ...t("about.skills")[i] })),
 );
+
+// 手機版（≤ 768px）Skills 變成收合選單，預設展開第一張；桌機版全部展開
+const mq =
+  typeof window !== "undefined" ? window.matchMedia("(max-width: 768px)") : null;
+const isMobile = ref(mq?.matches ?? false);
+const onMq = (e) => (isMobile.value = e.matches);
+onMounted(() => mq?.addEventListener("change", onMq));
+onBeforeUnmount(() => mq?.removeEventListener("change", onMq));
+
+const openSet = ref(new Set([0]));
+const isOpen = (i) => !isMobile.value || openSet.value.has(i);
+function toggle(i) {
+  const next = new Set(openSet.value);
+  next.has(i) ? next.delete(i) : next.add(i);
+  openSet.value = next;
+}
 </script>
 
 <template>
@@ -62,21 +106,46 @@ const skills = computed(() =>
           :key="s.title"
           v-reveal="{ delay: i * 0.1 }"
           class="card"
+          :class="{ open: isOpen(i) }"
         >
-          <h3 class="card-title">{{ s.title }}</h3>
-          <p class="card-sub">{{ s.subtitle }}</p>
-          <div class="card-body">
-            <ul class="list" :class="{ tight: s.tight }">
-              <li v-for="item in s.items" :key="item">{{ item }}</li>
-            </ul>
-            <LayeredArt
-              class="card-art"
-              base="assets/about"
-              :width="s.art.width"
-              :height="s.art.height"
-              :layers="s.art.layers"
-              :mask="s.art.mask"
-            />
+          <!-- 手機版標題列是可點的按鈕，桌機版只是一般標題 -->
+          <h3 class="card-head">
+            <component
+              :is="isMobile ? 'button' : 'div'"
+              class="card-toggle"
+              :type="isMobile ? 'button' : undefined"
+              :aria-expanded="isMobile ? isOpen(i) : undefined"
+              :aria-controls="isMobile ? `skill-body-${i}` : undefined"
+              @click="isMobile && toggle(i)"
+            >
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path v-for="d in s.icon" :key="d" :d="d" />
+                </svg>
+              </span>
+              <span class="card-heading">
+                <span class="card-title">{{ s.title }}</span>
+                <span class="card-sub">{{ s.subtitle }}</span>
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </component>
+          </h3>
+          <div :id="`skill-body-${i}`" class="card-collapse">
+            <div class="card-body">
+              <ul class="list" :class="{ tight: s.tight }">
+                <li v-for="item in s.items" :key="item">{{ item }}</li>
+              </ul>
+              <LayeredArt
+                class="card-art"
+                base="assets/about"
+                :width="s.art.width"
+                :height="s.art.height"
+                :layers="s.art.layers"
+                :mask="s.art.mask"
+              />
+            </div>
           </div>
         </article>
       </div>
@@ -201,8 +270,27 @@ const skills = computed(() =>
   box-shadow: 0 12px 28px rgba(131, 30, 210, 0.1);
 }
 
+.card-head {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* 桌機：標題與副標題上下排列，icon 與箭頭只在手機版出現 */
+.card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-icon,
+.chevron {
+  display: none;
+}
+
 .card-title {
   font-family: var(--font-en);
+  font-weight: 700;
   font-size: 22px;
   line-height: 1.25;
 }
@@ -288,13 +376,111 @@ const skills = computed(() =>
   }
 }
 
-@media (max-width: 480px) {
-  .card-body {
-    flex-direction: column;
-    align-items: flex-start;
+/* 手機：Skills 變成收合選單（icon＋標題＋箭頭），隱藏插圖只留文字清單 */
+@media (max-width: 768px) {
+  .skills {
+    gap: 12px;
+  }
+  .card {
+    padding: 0;
+    gap: 0;
+  }
+  .card:hover {
+    transform: none;
+    box-shadow: none;
   }
   .card-art {
-    align-self: center;
+    display: none;
+  }
+
+  .card-toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    text-align: left;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c-primary-soft) 18%, transparent);
+    color: var(--c-accent);
+  }
+  .card-icon svg,
+  .chevron {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .card-heading {
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+  }
+  .card-title {
+    font-size: 18px;
+  }
+  .card-sub {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--c-nav-link);
+  }
+
+  .chevron {
+    display: block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--c-nav-link);
+    transition: transform 0.3s ease;
+  }
+  .card.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* 用 grid-template-rows 0fr → 1fr 做高度展開動畫 */
+  .card-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s linear 0.3s;
+    visibility: hidden;
+  }
+  .card.open .card-collapse {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .card-body {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .list {
+    padding: 0 20px 18px 74px; /* 對齊標題文字（20 + 40 icon + 14 間距） */
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chevron,
+    .card-collapse {
+      transition: none;
+    }
   }
 }
 </style>

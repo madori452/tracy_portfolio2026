@@ -26,6 +26,44 @@ function layoutDots() {
   });
 }
 
+// 手機版橫向滑動：依捲動位置算出目前停在哪張卡片，給下方的點點用
+const active = ref(0);
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    const el = list.value;
+    if (!el) return;
+    const cards = [...el.children];
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    cards.forEach((card, i) => {
+      const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+      const bd = Math.abs(
+        cards[best].offsetLeft + cards[best].offsetWidth / 2 - center,
+      );
+      if (d < bd) best = i;
+    });
+    // 滑到最右邊時最後一張可能無法置中，直接視為最後一張
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) {
+      best = cards.length - 1;
+    }
+    active.value = best;
+  });
+}
+
+function goTo(i) {
+  const el = list.value;
+  const card = el?.children[i];
+  if (!card) return;
+  el.scrollTo({
+    left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2,
+    behavior: "smooth",
+  });
+}
+
 // The rail animates once it scrolls into view
 const rail = ref(null);
 const inView = ref(false);
@@ -77,7 +115,7 @@ onBeforeUnmount(() => {
             </template>
           </span>
         </div>
-        <ol ref="list" class="cards">
+        <ol ref="list" class="cards" @scroll.passive="onScroll">
           <li
             v-for="(job, i) in t('experience')"
             :key="job.title"
@@ -88,6 +126,18 @@ onBeforeUnmount(() => {
             <p v-for="line in job.lines" :key="line" class="line">{{ line }}</p>
           </li>
         </ol>
+      </div>
+      <!-- 手機版才顯示：目前滑到第幾張 -->
+      <div class="pager" role="group" :aria-label="t('nav.experiencePager')">
+        <button
+          v-for="(job, i) in t('experience')"
+          :key="job.title"
+          class="pager-dot"
+          :class="{ current: active === i }"
+          :aria-label="job.title"
+          :aria-current="active === i ? 'true' : undefined"
+          @click="goTo(i)"
+        />
       </div>
     </div>
   </section>
@@ -264,15 +314,84 @@ onBeforeUnmount(() => {
   }
 }
 
+.pager {
+  display: none;
+}
+
+/* 手機版：卡片改成橫向滑動，一次停一張，右側露出下一張提示可以滑 */
 @media (max-width: 768px) {
   .experience {
     padding: 52px 0;
   }
+  .inner {
+    gap: 32px;
+  }
+  .cards {
+    flex-direction: row;
+    gap: 16px;
+    width: auto;
+    max-width: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .timeline {
+    display: block;
+  }
+  /* v-reveal 是依「進入視窗」觸發，橫向滑動時畫面外的卡片會一直透明，
+     手機版直接顯示卡片（蓋過 v-reveal 的 inline 樣式） */
   .card {
+    opacity: 1 !important;
+    transform: none !important;
+    flex: 0 0 90%;
+    scroll-snap-align: center;
     padding: 24px 20px;
+  }
+  .card:hover {
+    transform: none;
+    box-shadow: none;
   }
   .line {
     font-size: 16px;
+  }
+
+  .pager {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: -16px;
+  }
+  /* 按鈕本身 24px 方便點，視覺上的點點畫在 ::before */
+  .pager-dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pager-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--c-border);
+    transition:
+      width 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .pager-dot.current {
+    width: 36px;
+  }
+  .pager-dot.current::before {
+    width: 24px;
+    background: var(--c-primary-soft);
   }
 }
 </style>
