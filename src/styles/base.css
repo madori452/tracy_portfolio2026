@@ -4,7 +4,10 @@
   --c-primary-soft: #c084fc; /* primary/main02 */
   --c-primary-deep: #430077; /* primary/main03 */
   --c-sky: #94d8ff; /* primary/main04 */
-  --c-periwinkle: #b7c1f8; /* 前端作品圖底色 */
+  /* 前端作品圖底色：同色系由淺到深，依作品順序區分 */
+  --c-periwinkle-light: #e4e8fd;
+  --c-periwinkle: #b7c1f8;
+  --c-periwinkle-deep: #8090e8;
 
   --c-accent: var(--c-primary); /* section titles, links */
   --c-text: #061e2f; /* Text/blcak01 */

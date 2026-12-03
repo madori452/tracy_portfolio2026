@@ -52,7 +52,7 @@ const skills = computed(() =>
   cards.map((c, i) => ({ ...c, ...t("about.skills")[i] })),
 );
 
-// 手機版（≤ 768px）Skills 變成收合選單，預設展開第一張；桌機版全部展開
+// 手機版（≤ 768px）Skills 變成收合選單，預設全部收起；桌機版全部展開
 const mq =
   typeof window !== "undefined" ? window.matchMedia("(max-width: 768px)") : null;
 const isMobile = ref(mq?.matches ?? false);
@@ -60,7 +60,7 @@ const onMq = (e) => (isMobile.value = e.matches);
 onMounted(() => mq?.addEventListener("change", onMq));
 onBeforeUnmount(() => mq?.removeEventListener("change", onMq));
 
-const openSet = ref(new Set([0]));
+const openSet = ref(new Set());
 const isOpen = (i) => !isMobile.value || openSet.value.has(i);
 function toggle(i) {
   const next = new Set(openSet.value);

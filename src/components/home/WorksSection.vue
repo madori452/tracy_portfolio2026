@@ -248,7 +248,8 @@ function onKey(e, i) {
   font-size: 14px;
   line-height: 1.5;
   text-align: center;
-  color: rgba(6, 30, 47, 0.6); /* 底色固定為 --c-periwinkle，深淺模式都用深色字 */
+  /* 底色為淺～深的 periwinkle，深淺模式都用深色字；0.9 讓最深的底色也有足夠對比（約 5:1） */
+  color: rgba(6, 30, 47, 0.9);
 }
 
 .swap-enter-active,

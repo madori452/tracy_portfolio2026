@@ -345,11 +345,7 @@ onBeforeUnmount(() => {
   .timeline {
     display: block;
   }
-  /* v-reveal 是依「進入視窗」觸發，橫向滑動時畫面外的卡片會一直透明，
-     手機版直接顯示卡片（蓋過 v-reveal 的 inline 樣式） */
   .card {
-    opacity: 1 !important;
-    transform: none !important;
     flex: 0 0 90%;
     scroll-snap-align: center;
     padding: 24px 20px;

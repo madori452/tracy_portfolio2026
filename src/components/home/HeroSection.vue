@@ -57,7 +57,11 @@ function pressKey() {
 }
 
 function startTyping() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // 減少動態效果或手機版（≤ 768px）：標題直接完整顯示，不跑打字動畫
+  if (
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    matchMedia("(max-width: 768px)").matches
+  ) {
     typed.value = total;
     return;
   }
@@ -942,6 +946,14 @@ onBeforeUnmount(() => heroObserver?.disconnect());
   animation-play-state: paused !important;
 }
 
+/* 手機版不做進場淡入：插圖、說明、按鈕、scroll down 直接顯示 */
+@media (max-width: 768px) {
+  .hero :is(.art, .lead, .cta, .scroll-down) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero :is(.art, .lead, .cta, .scroll-down) {
     opacity: 1 !important;
@@ -1110,7 +1122,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
 
 @media (max-width: 768px) {
   .title {
-    font-size: 36px;
+    font-size: 32px;
   }
   .lead {
     font-size: 14px;

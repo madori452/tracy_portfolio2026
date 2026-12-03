@@ -3,6 +3,8 @@
 // users who prefer reduced motion.
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+// 手機版（≤ 768px）不做捲動淡入，內容直接顯示
+const isMobile = () => matchMedia('(max-width: 768px)').matches
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)' // ≈ easeOutExpo
 
 // One shared observer; each element registers what to run when it scrolls into view
@@ -46,7 +48,7 @@ const FROM = {
  */
 export const reveal = {
   mounted(el, { value }) {
-    if (reduced()) return
+    if (reduced() || isMobile()) return
     const opts = typeof value === 'string' ? { from: value } : value || {}
     const duration = opts.duration ?? 0.9
     const delay = opts.delay ?? 0

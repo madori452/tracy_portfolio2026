@@ -55,7 +55,7 @@ export const projects = [
         "協助管理人員即時掌握車隊運行狀況。",
       ],
       panel: {
-        bg: "var(--c-periwinkle)",
+        bg: "var(--c-periwinkle-light)",
         device: "phone",
         screen: "fleetApp",
       },
@@ -174,7 +174,7 @@ export const projects = [
         "協助管理人員即時掌握車隊運行狀況。",
       ],
       panel: {
-        bg: "var(--c-periwinkle)",
+        bg: "var(--c-periwinkle-deep)",
         device: "imac",
         imac: "framed",
         screen: "fleet2",
