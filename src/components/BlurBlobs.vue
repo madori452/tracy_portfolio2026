@@ -1,4 +1,6 @@
 <script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
 // Drifting blurred colour blobs (ref: madori452.github.io/2022_web home-bg).
 // Each span is an invisible circle; only its offset, blurred box-shadow shows.
 // The span orbits its own transform-origin, so the glow drifts in a slow loop.
@@ -30,10 +32,36 @@ const blobs = BLOBS.map(([c, top, left, dur, delay, ox, oy, dir]) => ({
   transformOrigin: `${ox}vw ${oy}vh`,
   boxShadow: `${dir * 600}px 0 ${BLUR}px currentColor`,
 }))
+
+// 光暈位置是容器高度的百分比。若容器跟著區塊內容伸縮（例如手機版 Skills 展開/收起），
+// 動畫期間每一格光暈都會移動並重新繪製大範圍模糊，手機上看起來像整個畫面重新 render。
+// 因此把容器高度固定為量到的區塊高度，只在視窗寬度改變或頁面載入完成時重新量。
+const el = ref(null)
+let lastWidth = 0
+function measure() {
+  const box = el.value
+  if (!box?.parentElement) return
+  box.style.height = ''
+  box.style.height = `${box.parentElement.offsetHeight}px`
+  lastWidth = window.innerWidth
+}
+// 手機捲動時網址列伸縮也會觸發 resize，只有寬度改變才重新量
+const onResize = () => window.innerWidth !== lastWidth && measure()
+
+onMounted(() => {
+  measure()
+  window.addEventListener('resize', onResize, { passive: true })
+  window.addEventListener('load', measure, { once: true })
+  document.fonts?.ready.then(measure)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  window.removeEventListener('load', measure)
+})
 </script>
 
 <template>
-  <div class="blobs" aria-hidden="true">
+  <div ref="el" class="blobs" aria-hidden="true">
     <span v-for="(style, i) in blobs" :key="i" :style="style" />
   </div>
 </template>
@@ -45,7 +73,10 @@ const blobs = BLOBS.map(([c, top, left, dur, delay, ox, oy, dir]) => ({
   --blob-b: rgba(126, 215, 255, 0.36);
   --blob-c: rgba(151, 179, 252, 0.48);
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%; /* 掛載後由 measure() 改成固定 px */
   overflow: hidden;
   pointer-events: none;
 }

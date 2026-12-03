@@ -52,7 +52,10 @@ const skills = computed(() =>
   cards.map((c, i) => ({ ...c, ...t("about.skills")[i] })),
 );
 
-// 手機版（≤ 768px）Skills 變成收合選單，預設全部收起；桌機版全部展開
+// 手機版（≤ 768px）Skills 變成收合選單，預設全部收起；桌機版全部展開。
+// 標題列永遠是同一顆 <button>，不依裝置切換元素（避免整列被拆掉重建）；
+// 收合樣式只寫在手機版 media query 裡，桌機版的 .open 不會有任何效果。
+// isMobile 只用來切換無障礙屬性（aria-expanded、tabindex），不影響 DOM 結構。
 const mq =
   typeof window !== "undefined" ? window.matchMedia("(max-width: 768px)") : null;
 const isMobile = ref(mq?.matches ?? false);
@@ -61,8 +64,9 @@ onMounted(() => mq?.addEventListener("change", onMq));
 onBeforeUnmount(() => mq?.removeEventListener("change", onMq));
 
 const openSet = ref(new Set());
-const isOpen = (i) => !isMobile.value || openSet.value.has(i);
+const isOpen = (i) => openSet.value.has(i);
 function toggle(i) {
+  if (!isMobile.value) return;
   const next = new Set(openSet.value);
   next.has(i) ? next.delete(i) : next.add(i);
   openSet.value = next;
@@ -108,15 +112,15 @@ function toggle(i) {
           class="card"
           :class="{ open: isOpen(i) }"
         >
-          <!-- 手機版標題列是可點的按鈕，桌機版只是一般標題 -->
+          <!-- 標題列固定是 button；桌機版用 CSS 關掉點擊、tabindex -1 不讓鍵盤停留 -->
           <h3 class="card-head">
-            <component
-              :is="isMobile ? 'button' : 'div'"
+            <button
+              type="button"
               class="card-toggle"
-              :type="isMobile ? 'button' : undefined"
+              :tabindex="isMobile ? undefined : -1"
               :aria-expanded="isMobile ? isOpen(i) : undefined"
               :aria-controls="isMobile ? `skill-body-${i}` : undefined"
-              @click="isMobile && toggle(i)"
+              @click="toggle(i)"
             >
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -130,7 +134,7 @@ function toggle(i) {
               <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 9l6 6 6-6" />
               </svg>
-            </component>
+            </button>
           </h3>
           <div :id="`skill-body-${i}`" class="card-collapse">
             <div class="card-body">
@@ -277,6 +281,15 @@ function toggle(i) {
 }
 
 /* 桌機：標題與副標題上下排列，icon 與箭頭只在手機版出現 */
+/* 桌機：標題列只是一般標題，不可點 */
+.card-toggle {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: default;
+  pointer-events: none;
+}
+
 .card-heading {
   display: flex;
   flex-direction: column;
@@ -400,7 +413,10 @@ function toggle(i) {
     width: 100%;
     padding: 16px 20px;
     text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
     color: inherit;
+    touch-action: manipulation; /* 取消雙擊縮放的判斷延遲 */
     -webkit-tap-highlight-color: transparent;
   }
 
