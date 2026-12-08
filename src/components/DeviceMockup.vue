@@ -12,6 +12,8 @@ const props = defineProps({
   screen: { type: String, required: true }, // key in `screens`
   imac: { type: String, default: "framed" }, // 'framed' | 'cover'
   alt: { type: String, default: "" },
+  // 放在連結內（例如作品卡片）時設為 false：不顯示影片控制列，避免點擊播放鍵時觸發連結跳頁
+  interactive: { type: Boolean, default: true },
 });
 
 const s = computed(() => screens[props.screen]);
@@ -45,12 +47,11 @@ const screenStyle = computed(() => ({
         <video
           v-if="s.video"
           class="screen-video"
-          :style="videoStyle"
           :src="s.video"
           :poster="s.src"
           :aria-label="alt"
           :autoplay="!reducedMotion"
-          :controls="reducedMotion"
+          :controls="reducedMotion && interactive"
           muted
           loop
           playsinline
@@ -71,12 +72,11 @@ const screenStyle = computed(() => ({
         <video
           v-if="s.video"
           class="screen-video"
-          :style="videoStyle"
           :src="s.video"
           :poster="s.src"
           :aria-label="alt"
           :autoplay="!reducedMotion"
-          :controls="reducedMotion"
+          :controls="reducedMotion && interactive"
           muted
           loop
           playsinline

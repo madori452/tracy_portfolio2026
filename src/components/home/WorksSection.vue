@@ -84,6 +84,7 @@ function onKey(e, i) {
               :kind="p.card.panel.device"
               :imac="p.card.panel.imac"
               :screen="p.card.panel.screen"
+              :interactive="false"
             />
             <!-- 前端作品圖為重新設計的去識別化畫面 -->
             <span v-if="p.category === 'frontend'" class="mock-note">{{ t('project.mockupNote') }}</span>
