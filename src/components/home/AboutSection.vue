@@ -52,6 +52,15 @@ const skills = computed(() =>
   cards.map((c, i) => ({ ...c, ...t("about.skills")[i] })),
 );
 
+// Certifications：badge 圖片中英文共用，依順序對應 messages 的 about.certifications
+const certBadges = [
+  "assets/badge/badge_icon_101.png",
+  "assets/badge/badge_icon_inaction.png",
+];
+const certs = computed(() =>
+  t("about.certifications").map((c, i) => ({ ...c, badge: certBadges[i] })),
+);
+
 // 手機版（≤ 768px）Skills 變成收合選單，預設全部收起；桌機版全部展開。
 // 標題列永遠是同一顆 <button>，不依裝置切換元素（避免整列被拆掉重建）；
 // 收合樣式只寫在手機版 media query 裡，桌機版的 .open 不會有任何效果。
@@ -151,6 +160,40 @@ function toggle(i) {
               />
             </div>
           </div>
+        </article>
+      </div>
+
+      <h2 v-reveal="'down'" class="section-title" id="certifications">
+        Certifications
+      </h2>
+
+      <div class="certs">
+        <article
+          v-for="(c, i) in certs"
+          :key="c.title"
+          v-reveal="{ delay: i * 0.1 }"
+          class="cert"
+        >
+          <div class="cert-head">
+            <!-- 標題已說明證照名稱，badge 視為裝飾圖 -->
+            <img
+              class="cert-icon"
+              :src="c.badge"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+            />
+            <div class="cert-heading">
+              <h3 class="cert-title">{{ c.title }}</h3>
+              <p class="cert-issuer">{{ c.issuer }}</p>
+            </div>
+          </div>
+          <hr class="cert-divider" />
+          <p class="cert-desc">{{ c.desc }}</p>
+          <ul class="cert-tags">
+            <li v-for="tag in c.tags" :key="tag" class="tag">{{ tag }}</li>
+          </ul>
         </article>
       </div>
     </div>
@@ -334,9 +377,95 @@ function toggle(i) {
   line-height: 1.5;
 }
 
+/* Certifications：與 Skills 卡片同欄寬（2 × 536px，間距 63px） */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 536px));
+  justify-content: start;
+  gap: 64px 63px;
+}
+
+.cert {
+  padding: 40px 32px;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cert:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(131, 30, 210, 0.1);
+}
+
+.cert-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cert-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.cert-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cert-title {
+  font-family: var(--font-en);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.cert-issuer {
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--c-text) 70%, transparent);
+}
+
+.cert-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--c-border);
+}
+
+.cert-desc {
+  font-size: 18px;
+  line-height: 1.75;
+  letter-spacing: 0.36px;
+}
+
+.cert-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 @media (max-width: 1200px) {
   .intro {
     justify-content: flex-start;
+  }
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
   }
   .skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -360,11 +489,41 @@ function toggle(i) {
   .bio br {
     display: none;
   }
-  .skills {
+  .skills,
+  .certs {
     grid-template-columns: 1fr;
   }
   .card {
     min-height: 0;
+  }
+}
+
+/* 手機：Certifications 卡片縮小內距與字級 */
+@media (max-width: 768px) {
+  .certs {
+    gap: 12px;
+  }
+  .cert {
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .cert:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .cert-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .cert-title {
+    font-size: 18px;
+  }
+  .cert-issuer {
+    font-size: 14px;
+  }
+  .cert-desc {
+    font-size: 16px;
   }
 }
 

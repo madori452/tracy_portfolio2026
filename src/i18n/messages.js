@@ -87,6 +87,20 @@ export default {
           ],
         },
       ],
+      certifications: [
+        {
+          title: "Claude Code 101",
+          issuer: "Anthropic · 課程完成認證",
+          desc: "Claude Code 入門課程，建立 AI 輔助開發的基本觀念與操作流程。",
+          tags: ["Claude Code", "AI 輔助開發", "2026.12"],
+        },
+        {
+          title: "Claude Code in action",
+          issuer: "Anthropic · 課程完成認證",
+          desc: "Claude Code 實戰課程，將 AI 協作實際應用在日常開發流程中。",
+          tags: ["Claude Code", "實務應用", "2026.12"],
+        },
+      ],
     },
     experience: [
       {
@@ -223,6 +237,20 @@ export default {
             "Figma MCP",
             "AI-Assisted Coding",
           ],
+        },
+      ],
+      certifications: [
+        {
+          title: "Claude Code 101",
+          issuer: "Anthropic · Certificate of Completion",
+          desc: "An introductory Claude Code course covering the core concepts and workflow of AI-assisted development.",
+          tags: ["Claude Code", "AI-Assisted Development", "2026.12"],
+        },
+        {
+          title: "Claude Code in action",
+          issuer: "Anthropic · Certificate of Completion",
+          desc: "A hands-on Claude Code course on applying AI collaboration to everyday development work.",
+          tags: ["Claude Code", "Hands-on Practice", "2026.12"],
         },
       ],
     },
