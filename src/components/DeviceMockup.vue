@@ -72,6 +72,7 @@ const screenStyle = computed(() => ({
         <video
           v-if="s.video"
           class="screen-video"
+          :style="{ objectFit: s.fit, objectPosition: s.position }"
           :src="s.video"
           :poster="s.src"
           :aria-label="alt"

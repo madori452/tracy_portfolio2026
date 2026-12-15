@@ -112,10 +112,6 @@ export default {
         ],
       },
       {
-        title: "2022–2023 前端自學",
-        lines: ["自學 HTML、CSS、JavaScript 與 Vue，並完成個人練習專案。"],
-      },
-      {
         title: "2020–2022 ECS 精英電腦 UI Designer & 前端設計",
         lines: [
           "使用 Figma 規劃系統 UI 與建立 Design Guideline。",
@@ -261,12 +257,6 @@ export default {
           "Maintained, built features for and refined the UI of a fleet management platform.",
           "Worked on the mobile fleet management system for SECOM Taiwan, covering real-time vehicle monitoring, video streaming integration and reporting.",
           "Was responsible for restructuring the existing platform: gradually migrating it from Vue 2 to Angular and adopting KW Map to improve map features, workflows, user experience and maintainability.",
-        ],
-      },
-      {
-        title: "2022 – 2023  Self-taught Front-End Development",
-        lines: [
-          "Taught myself HTML, CSS, JavaScript and Vue, and completed personal practice projects.",
         ],
       },
       {

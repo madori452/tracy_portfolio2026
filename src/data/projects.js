@@ -26,8 +26,12 @@ export const screens = {
     img: { width: "100%", height: "100.11%", top: "-0.06%", left: "0" },
     radius: "8px",
   },
+  // 錄影 1438×674（約 2.13:1）比螢幕框（約 1.6:1）寬很多，用 contain 上下留白，不裁切左右
   presto: {
-    src: "assets/projects/presto-screen.png",
+    src: "assets/works/eservice-portal-poster.jpg", // 影片第一格，當載入前的封面
+    video: "assets/works/eservice_protal.mp4",
+    fit: "contain",
+    position: "50% 0", // 貼齊螢幕上緣，留白集中在下方（導覽列緊貼螢幕頂端）
     box: { left: "3.6%", top: "4.12%", width: "92.71%", height: "71.29%" },
     img: { width: "104.1%", height: "83.76%", top: "7.99%", left: "-2.03%" },
     background: "#fff",
