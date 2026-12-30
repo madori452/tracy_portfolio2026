@@ -108,7 +108,7 @@ export default {
     card: {
       title: "Fleet Management System 2.0",
       desc: [
-        "A commercial fleet platform rebuilt from UI/UX by the team; I was responsible for front-end development.",
+        "A commercial fleet platform rebuilt from the UI/UX up; I was responsible for front-end development and UI/UX design.",
         "It offers vehicle tracking, status monitoring and visual behaviour analytics,",
         "helping managers stay on top of fleet operations in real time.",
       ],
@@ -125,7 +125,7 @@ export default {
       overview: [
         "Version 2.0 of the fleet management system, built on KW Map (Kingwaytek’s map platform).",
         "Designed for desktop, it gives administrators richer map monitoring and data analysis to manage their fleets efficiently.",
-        "I led front-end development and module architecture, and helped refine the interface design.",
+        "I was responsible for front-end development, module architecture and the UI/UX redesign.",
       ],
       solution: {
         heading: "Building a stable, maintainable large-scale system",
@@ -158,15 +158,15 @@ export default {
   },
 
   presto: {
-    navTitle: "Presto Corporate Website",
+    navTitle: "Pretso Corporate Website",
     card: {
-      title: "Presto Brand Website",
+      title: "Pretso Brand Website",
       desc: [
         "A corporate website that helps the brand build a clear, professional and tech-forward online presence. A clean visual style presents the company’s services, while SVG animation and interactions make browsing more engaging and memorable.",
       ],
     },
     page: {
-      title: ["ECS Corporate Website (Presto)"],
+      title: ["ECS Corporate Website (Pretso)"],
       subtitle: "(UI design & front-end development)",
       tech: [
         ["Front end", "HTML, CSS, JavaScript"],
