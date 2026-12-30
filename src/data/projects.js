@@ -45,7 +45,7 @@ export const screens = {
 };
 
 // `imac: 'framed'` = iMac drawn inside its box with the Figma insets (fleet projects)
-// `imac: 'cover'`  = iMac image fills the box (Presto / OMNIA)
+// `imac: 'cover'`  = iMac image fills the box (Pretso / OMNIA)
 export const projects = [
   {
     slug: "fleet-app",
@@ -174,7 +174,7 @@ export const projects = [
       title: "車隊 2.0 管理系統",
       tags: ["Angular", "Figma", "B2B"],
       desc: [
-        "團隊從 UI/UX 開始重新打造的商業車隊平台，我負責前端開發。",
+        "從 UI/UX 開始重新打造的商業車隊平台，我負責前端開發與 UI/UX 設計。",
         "提供車輛位置追蹤、狀態監控與行為視覺化分析，",
         "協助管理人員即時掌握車隊運行狀況。",
       ],
@@ -198,7 +198,7 @@ export const projects = [
       overview: [
         "這是以 KW Map（勤崴地圖）為基礎底圖平台的車隊管理系統 2.0，",
         "專為電腦環境設計，提供管理端更完整的地圖監控與資料分析，協助使用者高效率地管理車隊。",
-        "我負責前端整體開發與模組拆分，並參與介面設計優化。",
+        "我負責前端整體開發、模組拆分與 UI/UX 重新設計。",
       ],
       solution: {
         heading: "打造穩定、好維護的大型管理系統",
@@ -229,9 +229,9 @@ export const projects = [
   {
     slug: "presto",
     category: "uiux",
-    navTitle: "Presto 企業形象網站",
+    navTitle: "Pretso 企業形象網站",
     card: {
-      title: "Presto 品牌展示網站",
+      title: "Pretso 品牌展示網站",
       tags: ["B2B", "RWD"],
       desc: [
         "此專案為企業形象網站設計規劃，主要協助品牌建立清楚、專業且具科技感的線上形象。網站以簡潔的視覺風格呈現企業服務內容，並透過 SVG 動畫與互動效果，提升使用者瀏覽體驗與品牌記憶點。",
@@ -239,7 +239,7 @@ export const projects = [
       panel: { bg: "#1dafb7", device: "imac", imac: "cover", screen: "presto" },
     },
     page: {
-      title: ["ECS 企業形象網站（Presto）"],
+      title: ["ECS 企業形象網站（Pretso）"],
       subtitle: "（UI 設計與前端開發）",
       cover: "omnia",
       tech: [
