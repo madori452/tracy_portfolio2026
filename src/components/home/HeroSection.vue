@@ -47,7 +47,7 @@ const newCharLine = computed(() => {
   return -1;
 });
 
-// 每打一個字，插圖鍵盤隨機按下一顆鍵
+// 螢幕打程式時，插圖鍵盤隨機按下一顆鍵
 function pressKey() {
   const keys = heroEl.value?.querySelectorAll(".anim-type-key");
   if (!keys?.length) return;
@@ -67,15 +67,14 @@ function startTyping() {
   }
   const tick = () => {
     typed.value++;
-    pressKey();
     if (typed.value >= total) return;
     // brief pause at the end of each line
     const atLineEnd = titleLines.some(
       (_, i) => typed.value === titleLines.slice(0, i + 1).join("").length,
     );
-    timer = setTimeout(tick, atLineEnd ? 420 : 70 + Math.random() * 50);
+    timer = setTimeout(tick, atLineEnd ? 250 : 35 + Math.random() * 25);
   };
-  timer = setTimeout(tick, 400);
+  timer = setTimeout(tick, 250);
 }
 
 // 螢幕上的程式編輯器：程式碼行數隨打字進度長出來（寬度單位：螢幕座標 px）
@@ -90,40 +89,43 @@ const CODE = [
   { indent: 0, w: 30 },
 ];
 // 螢幕狀態：code = 打程式中、ok = Build OK、off = 淡出露出設計畫面
-// 標題打字時進度跟著標題走；打完後由 runScreenLoop() 輪迴播放
+// 插圖在標題打完後才進場，進場後由 runScreenLoop() 從打程式開始輪迴播放
 const screenP = ref(0);
 const screenState = ref("code");
 let screenTimer = null;
-watch(typed, (n) => {
-  if (n < total) screenP.value = n / total;
-  else {
+watch(typingDone, (done) => {
+  if (!done) return;
+  // 減少動態效果時不輪迴，直接停在 Build OK
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     screenP.value = 1;
     screenState.value = "ok";
-    // 減少動態效果時不輪迴（螢幕編輯器也不顯示）
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      screenTimer = setTimeout(runScreenLoop, 1800);
+    return;
   }
+  runScreenLoop();
 });
 
 const wait = (ms) => new Promise((r) => (screenTimer = setTimeout(r, ms)));
 let looping = true;
 async function runScreenLoop() {
+  await wait(700); // 等插圖進場動畫跑到一半再開始打程式
   while (looping) {
-    screenState.value = "off"; // 淡出，露出設計畫面
-    await wait(3000);
-    if (!looping) return;
-    screenP.value = 0; // 在隱藏狀態下先清空，淡入時不會看到程式碼縮回去
-    await wait(200);
     screenState.value = "code";
     await wait(500);
-    // 程式碼一跳一跳地打出來（約 2.6 秒）
+    // 程式碼一跳一跳地打出來（約 2.6 秒），鍵盤同步按鍵
     while (looping && screenP.value < 1) {
       screenP.value = Math.min(1, screenP.value + 0.02 + Math.random() * 0.035);
+      pressKey();
       await wait(60 + Math.random() * 40);
     }
     if (!looping) return;
     screenState.value = "ok";
     await wait(1800);
+    if (!looping) return;
+    screenState.value = "off"; // 淡出，露出設計畫面
+    await wait(3000);
+    if (!looping) return;
+    screenP.value = 0; // 在隱藏狀態下先清空，淡入時不會看到程式碼縮回去
+    await wait(200);
   }
 }
 onBeforeUnmount(() => {
@@ -470,14 +472,13 @@ onBeforeUnmount(() => heroObserver?.disconnect());
   height: 100%;
 }
 
-/* entrance (after the loader): illustration and scroll hint;
-   lead and button fade in once the typewriter title has finished */
-.hero:not(.in) :is(.art, .scroll-down),
-.hero:not(.typed) :is(.lead, .cta) {
+/* entrance：載入畫面結束後先跑打字標題，
+   打完後插圖、副標、按鈕與 scroll 提示才依序進場 */
+.hero:not(.typed) :is(.art, .scroll-down, .lead, .cta) {
   opacity: 0;
 }
 
-.hero.in .art {
+.hero.typed .art {
   animation: hero-in-art 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
 }
 
@@ -489,7 +490,7 @@ onBeforeUnmount(() => heroObserver?.disconnect());
   animation: hero-in-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards;
 }
 
-.hero.in .scroll-down {
+.hero.typed .scroll-down {
   animation: hero-in-fade 1s ease 1.6s backwards;
 }
 
