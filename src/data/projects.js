@@ -27,7 +27,7 @@ export const screens = {
     radius: "8px",
   },
   // 錄影 1438×674（約 2.13:1）比螢幕框（約 1.6:1）寬很多，用 contain 上下留白，不裁切左右
-  presto: {
+  pretso: {
     src: "assets/works/eservice-portal-poster.jpg", // 影片第一格，當載入前的封面
     video: "assets/works/eservice_protal.mp4",
     fit: "contain",
@@ -227,7 +227,7 @@ export const projects = [
     },
   },
   {
-    slug: "presto",
+    slug: "pretso",
     category: "uiux",
     navTitle: "Pretso 企業形象網站",
     card: {
@@ -236,7 +236,7 @@ export const projects = [
       desc: [
         "此專案為企業形象網站設計規劃，主要協助品牌建立清楚、專業且具科技感的線上形象。網站以簡潔的視覺風格呈現企業服務內容，並透過 SVG 動畫與互動效果，提升使用者瀏覽體驗與品牌記憶點。",
       ],
-      panel: { bg: "#1dafb7", device: "imac", imac: "cover", screen: "presto" },
+      panel: { bg: "#1dafb7", device: "imac", imac: "cover", screen: "pretso" },
     },
     page: {
       title: ["ECS 企業形象網站（Pretso）"],
@@ -258,7 +258,7 @@ export const projects = [
       solution: {
         heading: "以清楚架構與科技視覺，傳達企業價值",
         layout: "grid",
-        device: { kind: "imac", imac: "cover", screen: "presto", width: 760 },
+        device: { kind: "imac", imac: "cover", screen: "pretso", width: 760 },
         steps: [
           {
             title: ["用清楚的架構傳達企業定位"],
@@ -444,7 +444,7 @@ const order = [
   "fleet-maintenance",
   "fleet-2",
   "omnia-q1",
-  "presto",
+  "pretso",
   "claude-notion",
 ];
 

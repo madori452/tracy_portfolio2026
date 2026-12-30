@@ -25,6 +25,8 @@ const router = createRouter({
         },
       ],
     },
+    // 舊網址相容：作品 slug 由 presto（拼錯）改為 pretso，已分享出去的連結自動轉到新網址
+    { path: '/:lang(en)?/works/presto', redirect: (to) => `${to.params.lang ? '/en' : ''}/works/pretso` },
     // unknown paths → home page in the same language
     { path: '/:pathMatch(.*)*', redirect: (to) => (/^\/en(\/|$)/.test(to.path) ? '/en' : '/') },
   ],

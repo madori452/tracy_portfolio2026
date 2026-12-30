@@ -157,7 +157,7 @@ export default {
     },
   },
 
-  presto: {
+  pretso: {
     navTitle: "Pretso Corporate Website",
     card: {
       title: "Pretso Brand Website",
