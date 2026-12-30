@@ -112,11 +112,12 @@ export default {
         ],
       },
       {
-        title: "2020–2022 ECS 精英電腦 UI Designer & 前端設計",
+        title: "2020–2022 ECS 精英電腦 網頁前端設計師、UI 設計師",
         lines: [
-          "使用 Figma 規劃系統 UI 與建立 Design Guideline。",
-          "與前端工程師協作，將設計稿轉換為實際 Web 介面。",
-          "透過 Azure DevOps 與團隊協作開發流程。",
+          "主要負責智慧車載管理系統的前端開發，以 Vue.js 實作介面並串接 API。",
+          "負責品牌官網的 UI 設計與前端開發，運用 SVG Animation 製作互動式網站。",
+          "負責充電樁管理平台的介面設計，以 Figma 建立 Design Guideline 與 UI Design System。",
+          "透過 Azure DevOps 進行版本控制與團隊協作。",
         ],
       },
       {
@@ -261,11 +262,12 @@ export default {
       },
       {
         title:
-          "2020 – 2022  ECS (Elitegroup Computer Systems) · UI Designer & Front-End Design",
+          "2020 – 2022  ECS (Elitegroup Computer Systems) · Web Front-End Designer & UI Designer",
         lines: [
-          "Designed system UIs and built a design guideline in Figma.",
-          "Worked with front-end engineers to turn designs into working web interfaces.",
-          "Collaborated with the team through Azure DevOps.",
+          "Primarily responsible for front-end development of a smart in-vehicle management system, building the interface in Vue.js and integrating APIs.",
+          "Responsible for UI design and front-end development of the brand website, using SVG animation to create an interactive experience.",
+          "Responsible for the interface design of an EV charger management platform, creating its design guideline and UI design system in Figma.",
+          "Used Azure DevOps for version control and team collaboration.",
         ],
       },
       {
