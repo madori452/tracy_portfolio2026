@@ -61,7 +61,7 @@ export default {
             "HTML5、CSS、SCSS",
             "SVG 動畫",
             "Bootstrap、Tailwind CSS",
-            "OpenLayers、KW Map",
+            "OpenLayers",
             "ECharts、Chart.js",
             "MapPlus（以 MapLibre 為基底開發的地圖）",
           ],
@@ -108,7 +108,7 @@ export default {
         lines: [
           "擔任前端工程師，負責車隊管理平台的系統維護、功能開發及介面優化，",
           "並參與中興保全手機版車隊管理系統開發，涵蓋車輛即時監控、影像串接與報表呈現。",
-          "主要負責既有平台的架構重整，將 Vue 2 逐步遷移至 Angular，並導入 KW Map，優化地圖功能、操作流程與使用者體驗，提升系統維護性。",
+          "主要負責既有平台的架構重整，將 Vue 2 逐步遷移至 Angular，並導入 MapPlus，優化地圖功能、操作流程與使用者體驗，提升系統維護性。",
         ],
       },
       {
@@ -210,7 +210,7 @@ export default {
             "HTML5, CSS, SCSS",
             "SVG Animation",
             "Bootstrap, Tailwind CSS",
-            "OpenLayers, KW Map",
+            "OpenLayers",
             "ECharts, Chart.js",
             "MapPlus (a map built on MapLibre)",
           ],
@@ -257,7 +257,7 @@ export default {
         lines: [
           "Maintained, built features for and refined the UI of a fleet management platform.",
           "Worked on the mobile fleet management system for SECOM Taiwan, covering real-time vehicle monitoring, video streaming integration and reporting.",
-          "Was responsible for restructuring the existing platform: gradually migrating it from Vue 2 to Angular and adopting KW Map to improve map features, workflows, user experience and maintainability.",
+          "Was responsible for restructuring the existing platform: gradually migrating it from Vue 2 to Angular and adopting MapPlus to improve map features, workflows, user experience and maintainability.",
         ],
       },
       {

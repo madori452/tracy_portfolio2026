@@ -118,12 +118,12 @@ export default {
       subtitle: "(System development)",
       tech: [
         ["Framework", "Angular 20, TypeScript"],
-        ["Maps & charts", "KW Map, ECharts"],
+        ["Maps & charts", "MapPlus, ECharts"],
         ["UI & design", "Tailwind CSS, PrimeNG, Figma"],
         ["Testing", "Playwright (E2E), Karma + Jasmine (unit tests)"],
       ],
       overview: [
-        "Version 2.0 of the fleet management system, built on KW Map (Kingwaytek’s map platform).",
+        "Version 2.0 of the fleet management system, built on MapPlus (a map built on MapLibre).",
         "Designed for desktop, it gives administrators richer map monitoring and data analysis to manage their fleets efficiently.",
         "I was responsible for front-end development, module architecture and the UI/UX redesign.",
       ],
@@ -138,8 +138,8 @@ export default {
             body: "I led front-end development and module breakdown, building the core features with Angular 20 + TypeScript to keep a large system stable and extensible.",
           },
           {
-            title: ["Map monitoring", "— full monitoring on KW Map"],
-            body: "Built map monitoring on top of KW Map, paired with ECharts for data analysis, so administrators can quickly see the state of their fleet on desktop.",
+            title: ["Map monitoring", "— full monitoring on MapPlus"],
+            body: "Built map monitoring on top of MapPlus, paired with ECharts for data analysis, so administrators can quickly see the state of their fleet on desktop.",
           },
           {
             title: [

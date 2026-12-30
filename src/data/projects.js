@@ -191,12 +191,12 @@ export const projects = [
       cover: "fleet",
       tech: [
         ["前端框架", "Angular 20、TypeScript"],
-        ["地圖與圖表", "KW Map、ECharts"],
+        ["地圖與圖表", "MapPlus、ECharts"],
         ["UI 與設計", "Tailwind CSS、PrimeNG、Figma"],
         ["測試", "Playwright（E2E）、Karma + Jasmine（單元測試）"],
       ],
       overview: [
-        "這是以 KW Map（勤崴地圖）為基礎底圖平台的車隊管理系統 2.0，",
+        "這是以 MapPlus（以 MapLibre 為基底開發的地圖）作為底圖平台的車隊管理系統 2.0，",
         "專為電腦環境設計，提供管理端更完整的地圖監控與資料分析，協助使用者高效率地管理車隊。",
         "我負責前端整體開發、模組拆分與 UI/UX 重新設計。",
       ],
@@ -211,8 +211,8 @@ export const projects = [
             body: "負責前端整體開發與模組拆分，使用 Angular 20 + TypeScript 開發主要功能，確保大型系統的穩定性與可擴充性。",
           },
           {
-            title: ["地圖監控", "- 整合 KW Map，建構完整的地圖監控"],
-            body: "以 KW Map 為基礎，建構地圖監控功能，搭配 ECharts 圖表進行資料分析，讓管理人員在電腦環境下快速掌握車隊狀況。",
+            title: ["地圖監控", "- 整合 MapPlus，建構完整的地圖監控"],
+            body: "以 MapPlus 為基礎，建構地圖監控功能，搭配 ECharts 圖表進行資料分析，讓管理人員在電腦環境下快速掌握車隊狀況。",
           },
           {
             title: ["介面與使用體驗", "- 科技感視覺、Dark Mode 與多語系"],
